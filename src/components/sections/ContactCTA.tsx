@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTACT_EMAIL, CONTACT_ENDPOINT } from "@/lib/config";
+import { CONTACT_EMAIL, CONTACT_ENDPOINT, PRIVACY_PATH } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 
 const schema = z.object({
@@ -18,6 +18,7 @@ const schema = z.object({
   email: z.string().email("Enter a valid email address"),
   // Optional: joining the waitlist shouldn't require writing a message
   message: z.string().trim().max(1000, "Please keep your message under 1000 characters"),
+  consent: z.boolean().refine((v) => v, "Please confirm you agree to be contacted"),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -42,7 +43,8 @@ async function submitContact(values: FormValues): Promise<SubmitResult> {
   const res = await fetch(CONTACT_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(values),
+    // The backend (INT-09) stores consent with its timestamp
+    body: JSON.stringify({ ...values, consentAt: new Date().toISOString() }),
   });
   if (!res.ok) throw new Error(`Submission failed (${res.status})`);
   return { via: "api" };
@@ -56,7 +58,7 @@ export function ContactCTA() {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", message: "" },
+    defaultValues: { name: "", email: "", message: "", consent: false },
   });
 
   const mutation = useMutation({
@@ -155,6 +157,9 @@ export function ContactCTA() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
+                      // POST (never GET) so a submit before hydration can't put the email in the URL
+                      method="post"
+                      action={CONTACT_ENDPOINT || undefined}
                       onSubmit={handleSubmit(onSubmit)}
                       className="space-y-5"
                       noValidate
@@ -212,6 +217,37 @@ export function ContactCTA() {
                         {errors.message && (
                           <p id="message-error" role="alert" className="text-xs font-medium text-red-700">
                             {errors.message.message}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="flex items-start gap-3">
+                          <input
+                            id="consent"
+                            type="checkbox"
+                            required
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded border-pulz-300 accent-pulz-700"
+                            aria-invalid={!!errors.consent}
+                            aria-describedby={errors.consent ? "consent-error" : undefined}
+                            {...register("consent")}
+                          />
+                          <Label htmlFor="consent" className="text-xs font-normal leading-relaxed text-muted-foreground">
+                            I agree that PulzFit may store my name and email to send me launch
+                            updates. I can unsubscribe at any time.
+                            {PRIVACY_PATH && (
+                              <>
+                                {" "}
+                                <a href={PRIVACY_PATH} className="underline hover:text-foreground">
+                                  Privacy policy
+                                </a>
+                              </>
+                            )}
+                          </Label>
+                        </div>
+                        {errors.consent && (
+                          <p id="consent-error" role="alert" className="text-xs font-medium text-red-700">
+                            {errors.consent.message}
                           </p>
                         )}
                       </div>
