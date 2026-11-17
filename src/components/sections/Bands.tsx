@@ -65,7 +65,7 @@ export function Bands() {
                   <img
                     key={b.id}
                     src={b.image}
-                    alt={i === index ? `PulzFit with ${b.name} band` : ""}
+                    alt={`PulzFit with ${b.name} band`}
                     aria-hidden={i !== index}
                     width={836}
                     height={1000}

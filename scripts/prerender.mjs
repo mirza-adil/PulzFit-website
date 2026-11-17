@@ -12,21 +12,28 @@ const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
 
 const siteUrl = (process.env.SITE_URL || "https://www.pulzfit.com").replace(/\/+$/, "");
 
-const { render, routes, productPrice, pricingPlans } = await import(pathToFileURL(ssrEntry).href);
+const { render, routes, prerenderRoutes, productPrice, pricingPlans } = await import(pathToFileURL(ssrEntry).href);
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
 const escapeAttr = (v) =>
   v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-for (const route of routes) {
+for (const route of prerenderRoutes) {
   const pageUrl = `${siteUrl}${route.path}`;
-  const jsonLd = `<script type="application/ld+json">${JSON.stringify(route.jsonLd(siteUrl)).replace(
-    /</g,
-    "\\u003c"
-  )}</script>`;
+  const jsonLd = route.jsonLd
+    ? `<script type="application/ld+json">${JSON.stringify(route.jsonLd(siteUrl)).replace(
+        /</g,
+        "\\u003c"
+      )}</script>`
+    : "";
 
-  const html = template
+  // noindex pages (the 404) get no canonical: it would point at a URL that isn't the page
+  const page = route.noindex
+    ? template.replace(/\s*<link rel="canonical"[^>]*>/, "")
+    : template;
+
+  const html = page
     .replace("<!--app-html-->", render(route.path))
     .replaceAll("__SITE_TITLE__", escapeAttr(route.title))
     .replaceAll("__SITE_DESCRIPTION__", escapeAttr(route.description))
@@ -36,9 +43,11 @@ for (const route of routes) {
     .replace("<!--robots-->", route.noindex ? '<meta name="robots" content="noindex, follow" />' : "")
     .replaceAll("__SITE_URL__", siteUrl);
 
-  const outDir = path.join(distDir, route.path);
-  await mkdir(outDir, { recursive: true });
-  await writeFile(path.join(outDir, "index.html"), html);
+  const outPath = route.outFile
+    ? path.join(distDir, route.outFile)
+    : path.join(distDir, route.path, "index.html");
+  await mkdir(path.dirname(outPath), { recursive: true });
+  await writeFile(outPath, html);
   console.log(`✓ prerendered ${route.path} (${(html.length / 1024).toFixed(1)} kB)`);
 }
 
@@ -89,4 +98,4 @@ ${routes
 
 await rm(path.join(root, "dist-ssr"), { recursive: true, force: true });
 
-console.log(`✓ ${routes.length} pages, sitemap, robots.txt and llms.txt for ${siteUrl}`);
+console.log(`✓ ${prerenderRoutes.length} pages (incl. 404), sitemap, robots.txt and llms.txt for ${siteUrl}`);

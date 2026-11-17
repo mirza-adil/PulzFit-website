@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { Home } from "@/pages/Home";
 import { FeaturesHub } from "@/pages/FeaturesHub";
 import { FeatureEcg } from "@/pages/FeatureEcg";
+import { NotFound } from "@/pages/NotFound";
 import { pageJsonLd, siteDescription, siteJsonLd, siteTitle } from "@/seo";
 import { ecgFaq, ecgUpdated } from "@/data/ecgPage";
 import { normalizePath } from "@/lib/route";
@@ -16,7 +17,10 @@ export interface SiteRoute {
   updated: string;
   /** Keep out of search: adds a noindex robots meta and leaves the page out of the sitemap. */
   noindex?: boolean;
-  jsonLd: (siteUrl: string) => object;
+  /** Prerender to this file (relative to dist) instead of dist<path>index.html. */
+  outFile?: string;
+  /** Omit for pages that need no structured data. */
+  jsonLd?: (siteUrl: string) => object;
   Component: ComponentType;
 }
 
@@ -67,8 +71,20 @@ export const routes: SiteRoute[] = [
   },
 ];
 
-/** The route for a pathname; unknown paths fall back to the homepage. */
+/** Branded 404. nginx serves dist/404.html with status 404 for unknown paths (error_page 404). */
+export const notFoundRoute: SiteRoute = {
+  path: "/404/",
+  title: "Page not found | PulzFit",
+  description: "This page doesn't exist. Find PulzFit's features, the ECG guide or join the waitlist.",
+  ogType: "website",
+  updated: "2026-11-17",
+  noindex: true,
+  outFile: "404.html",
+  Component: NotFound,
+};
+
+/** The route for a pathname; unknown paths get the 404 page (matches what nginx serves). */
 export function findRoute(pathname: string): SiteRoute {
   const path = normalizePath(pathname);
-  return routes.find((r) => r.path === path) ?? routes[0];
+  return routes.find((r) => r.path === path) ?? notFoundRoute;
 }

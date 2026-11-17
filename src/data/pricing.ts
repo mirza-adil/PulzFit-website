@@ -44,7 +44,7 @@ export const pricingPlans: PricingPlan[] = [
       "Advanced recovery & readiness",
       "Trends, reports & exports",
     ],
-    cta: "Start free trial",
+    cta: "Reserve PulzFit Plus",
   },
   {
     id: "family",
@@ -60,6 +60,6 @@ export const pricingPlans: PricingPlan[] = [
       "Shared wellness dashboard",
       "Priority human support",
     ],
-    cta: "Choose Family",
+    cta: "Reserve the Family plan",
   },
 ];

@@ -46,7 +46,7 @@ export function Hero() {
               <Magnetic className="w-full sm:w-auto">
                 <Button variant="gradient" size="lg" className="w-full sm:w-auto" asChild>
                   <a href="#contact" className="font-bold">
-                    Coming Soon <ArrowRight className="h-4 w-4" />
+                    Join the waitlist <ArrowRight className="h-4 w-4" />
                   </a>
                 </Button>
               </Magnetic>

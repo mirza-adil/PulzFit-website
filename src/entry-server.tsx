@@ -3,7 +3,11 @@ import { renderToString } from "react-dom/server";
 import App from "./App";
 import { AppProviders } from "./providers/AppProviders";
 
-export { routes } from "./routes";
+import { routes, notFoundRoute } from "./routes";
+
+/** Every page to prerender, including the 404 (kept out of the sitemap via noindex). */
+export const prerenderRoutes = [...routes, notFoundRoute];
+export { routes };
 export { productPrice, pricingPlans } from "./data/pricing";
 
 /** Build-time render of one route, used by scripts/prerender.mjs. */
