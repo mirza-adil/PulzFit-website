@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ContactCTA } from "@/components/sections/ContactCTA";
-import { healthFeatures } from "@/data/features";
+import { MEDICAL_NOTE, healthFeatures } from "@/data/features";
 import { textColorFor } from "@/lib/theme";
 import { featureHref, hasGuide } from "@/lib/featureLinks";
 
@@ -87,6 +87,7 @@ export function FeaturesHub() {
                             </a>
                           </h3>
                           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.description}</p>
+                          {f.medicalNote && <p className="mt-2 text-xs font-medium text-pulz-ink">{MEDICAL_NOTE}</p>}
                           <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-pulz-ink">
                             {guide ? "Read the guide" : "Learn more"} <ArrowRight className="h-4 w-4" aria-hidden />
                           </span>

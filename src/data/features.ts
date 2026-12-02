@@ -34,6 +34,8 @@ export interface HealthFeature {
   slug: string;
   /** Homepage section to link to while the guide isn't built. */
   section: string;
+  /** Show the "not a medical device" note on this feature's card. */
+  medicalNote?: boolean;
   /** Hidden from the site for now; set to false (or remove) to show again */
   hidden?: boolean;
 }
@@ -41,6 +43,7 @@ export interface HealthFeature {
 export const allHealthFeatures: HealthFeature[] = [
   {
     id: "ecg",
+    medicalNote: true,
     slug: "ecg",
     section: "heart",
     title: "ECG Heart Health Analysis",
@@ -57,7 +60,7 @@ export const allHealthFeatures: HealthFeature[] = [
     section: "heart",
     title: "Heart Rate Monitoring",
     description:
-      "Continuous 24/7 heart-rate tracking with beat-by-beat accuracy, day and night.",
+      "Continuous 24/7 heart-rate tracking, day and night.",
     icon: HeartPulse,
     accent: pulzPalette.deep,
     viz: "pulse",
@@ -77,6 +80,7 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "bp",
+    medicalNote: true,
     slug: "blood-pressure",
     section: "heart",
     title: "Blood Pressure Monitoring",
@@ -115,7 +119,7 @@ export const allHealthFeatures: HealthFeature[] = [
     id: "sleep",
     slug: "sleep-tracking",
     section: "sleep",
-    title: "Scientific Sleep Monitoring",
+    title: "Sleep Monitoring",
     description:
       "Stage-by-stage sleep analysis across light, deep and REM with a nightly sleep score.",
     icon: Moon,
@@ -173,6 +177,7 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "alerts",
+    medicalNote: true,
     slug: "smart-alerts",
     section: "features",
     title: "Smart Health Alerts",
@@ -242,13 +247,16 @@ export const allHealthFeatures: HealthFeature[] = [
     hidden: true,
     title: "Body Fat Percentage",
     description:
-      "Monitor body-fat percentage trends and celebrate progress with precision.",
+      "Monitor body-fat percentage trends and celebrate progress over time.",
     icon: Percent,
     accent: pulzPalette.dark,
     viz: "ring",
     metric: "18%",
   },
 ];
+
+/** One-line note shown beside health features that could be mistaken for diagnostics. */
+export const MEDICAL_NOTE = "Wellness feature, not a medical device. Not for diagnosis.";
 
 /** Features currently shown on the site. */
 export const healthFeatures = allHealthFeatures.filter((f) => !f.hidden);

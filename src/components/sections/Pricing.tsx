@@ -9,6 +9,10 @@ import {
 } from "@/data/pricing";
 import { cn } from "@/lib/utils";
 import { linkProps, planHref } from "@/lib/config";
+import { ecgFaq } from "@/data/ecgPage";
+
+/** Same wording as the ECG guide's FAQ, so the two pages can't disagree. */
+const ecgPlanAnswer = ecgFaq.find((f) => f.question === "Which plan do I need for ECG?")?.answer;
 
 export function Pricing() {
   return (
@@ -109,6 +113,12 @@ export function Pricing() {
           ))}
         </div>
 
+        {ecgPlanAnswer && (
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+            <span className="font-semibold text-pulz-900">Which plan do I need for ECG?</span>{" "}
+            {ecgPlanAnswer}
+          </p>
+        )}
       </div>
     </section>
   );

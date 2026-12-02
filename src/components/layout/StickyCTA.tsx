@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { productPrice } from "@/data/pricing";
-import { launch } from "@/lib/launch";
+import { AVAILABILITY_LABEL, launch } from "@/lib/launch";
 
 /**
  * Mobile/tablet waitlist bar. Appears once the hero has scrolled away and hides
@@ -57,7 +57,7 @@ export function StickyCTA() {
             <div className="min-w-0 leading-tight">
               <p className="truncate text-sm font-semibold text-foreground">PulzFit</p>
               <p className="text-xs text-muted-foreground">
-                {launch.badge} · <span className="tabular-nums">€{productPrice}</span>
+                {AVAILABILITY_LABEL} · <span className="tabular-nums">€{productPrice}</span>
               </p>
             </div>
             <a

@@ -38,7 +38,7 @@ const featuresHub = {
   title: "PulzFit Features: ECG, Sleep, HRV, SpO₂ & More",
   description:
     "Everything the PulzFit health bracelet tracks: ECG, heart rate, HRV, SpO₂, skin temperature, sleep, stress and family care, with in-depth guides.",
-  updated: "2026-12-02",
+  updated: "2026-12-03",
 };
 
 interface GuideMeta {
@@ -100,7 +100,7 @@ export const routes: SiteRoute[] = [
     title: siteTitle,
     description: siteDescription,
     ogType: "website",
-    updated: "2026-12-02",
+    updated: "2026-12-03",
     sources: ["src/pages/Home.tsx", "src/data/specs.ts", "src/data/pricing.ts", "src/data/faq.ts"],
     jsonLd: siteJsonLd,
     Component: Home,

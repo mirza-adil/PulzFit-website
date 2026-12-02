@@ -9,7 +9,7 @@ import { routes, notFoundRoute } from "./routes";
 export const prerenderRoutes = [...routes, notFoundRoute];
 export { routes };
 export { productPrice, pricingPlans } from "./data/pricing";
-export { launch, LAUNCH_STATUS, needsCheckout } from "./lib/launch";
+export { launch, LAUNCH_STATUS, needsCheckout, AVAILABILITY_LABEL } from "./lib/launch";
 export { CHECKOUT_URL } from "./lib/config";
 export { omittedPlaceholders } from "./seo";
 

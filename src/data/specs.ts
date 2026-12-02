@@ -5,7 +5,7 @@
  */
 import { bands } from "@/data/bands";
 import { pricingPlans, productPrice } from "@/data/pricing";
-import { launch } from "@/lib/launch";
+import { AVAILABILITY_LABEL } from "@/lib/launch";
 
 const plus = pricingPlans.find((p) => p.id === "plus")!;
 const family = pricingPlans.find((p) => p.id === "family")!;
@@ -36,7 +36,7 @@ export const specs: Spec[] = [
     label: "Price",
     value: `€${productPrice} bracelet · Essential plan free · Plus €${plus.price}/month · Family €${family.price}/month`,
   },
-  { label: "Availability", value: launch.badge },
+  { label: "Availability", value: AVAILABILITY_LABEL },
 ];
 
 /** Self-contained answer block: every fact here also appears elsewhere on the page. */

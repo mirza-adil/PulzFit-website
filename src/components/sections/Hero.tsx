@@ -39,8 +39,8 @@ export function Hero() {
 
             <p className="mt-6 max-w-xl animate-hero-rise text-lg leading-relaxed text-muted-foreground [animation-delay:160ms] sm:text-xl">
               The screenless AI health bracelet for complete wellness
-              monitoring — ECG, sleep, HRV and recovery tracking with
-              precision sensing on a single charge.
+              monitoring — ECG, sleep, HRV and recovery tracking on a
+              single charge.
             </p>
 
             <div className="mt-9 flex animate-hero-fade-up flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:items-center">

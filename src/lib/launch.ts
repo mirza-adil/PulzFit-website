@@ -72,6 +72,9 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
 
 export const launch = copy[LAUNCH_STATUS];
 
+/** The one availability label (badge, specs row, llms.txt). Derived from LAUNCH_STATUS. */
+export const AVAILABILITY_LABEL = launch.badge;
+
 /** Statuses that sell something and therefore need VITE_CHECKOUT_URL. */
 export const needsCheckout = (["preorder", "available"] as LaunchStatus[]).includes(LAUNCH_STATUS);
 export const schemaAvailability = launch.schemaAvailability;
