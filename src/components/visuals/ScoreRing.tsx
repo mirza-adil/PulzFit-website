@@ -1,4 +1,4 @@
-import { useInView, motion } from "framer-motion";
+import { useInView, m } from "framer-motion";
 import { useRef } from "react";
 import { pulzPalette } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ export function ScoreRing({
           stroke={trackColor}
           strokeWidth={stroke}
         />
-        <motion.circle
+        <m.circle
           cx={size / 2}
           cy={size / 2}
           r={radius}

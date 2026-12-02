@@ -1,16 +1,28 @@
 /**
- * Content for /features/ecg/. FAQ entries are rendered on the page and emitted
- * as FAQPage schema, so keep them in this one place.
+ * Content for /features/ecg/. FAQ entries are rendered on the page (no FAQPage
+ * schema: it no longer earns a rich result for this kind of site).
  *
  * PulzFit-specific facts come from the rest of the site (features, FAQ, heart
  * section, pricing). Everything else is general, conservative information about
  * single-lead ECG. Review medical wording with a qualified person before launch.
  */
-import { pricingPlans } from "@/data/pricing";
 
-const plus = pricingPlans.find((p) => p.id === "plus")!;
+export const ecgUpdated = "2026-12-03";
 
-export const ecgUpdated = "2026-11-15";
+/** Which plan includes ECG. Confirmed by the founder 2026-12-03. */
+export const ECG_PLAN_ANSWER =
+  "Essential users can take and save ECG readings. PulzFit Plus adds deep ECG and HRV analysis, the AI Health Coach and unlimited history.";
+
+/** First publication date. Fill in from the deploy history; don't guess. */
+export const ecgPublished = "TODO_DATE_PUBLISHED";
+
+/** Primary sources. Placeholder until the medical reviewer supplies them; never invent citations. */
+export const ecgSources = [
+  "TODO_SOURCES: add 2–3 primary sources (a peer-reviewed single-lead ECG validation study; ESC or AHA patient guidance)",
+];
+
+/** Page H1, reused as the Article headline. */
+export const ecgHeadline = "ECG on PulzFit: single-lead heart rhythm checks on your wrist";
 
 export interface FaqEntry {
   question: string;
@@ -35,7 +47,8 @@ export const ecgFaq: FaqEntry[] = [
   },
   {
     question: "Which plan do I need for ECG?",
-    answer: `The bracelet's sensors work on the free Essential plan. PulzFit Plus (€${plus.price}/month) adds deep ECG and HRV analysis, the AI Health Coach and unlimited history.`,
+    // Single source: the homepage pricing section and llms.txt read this answer
+    answer: ECG_PLAN_ANSWER,
   },
   {
     question: "Does PulzFit's ECG work with iPhone and Android?",

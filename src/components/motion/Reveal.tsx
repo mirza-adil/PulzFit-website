@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { motion, type Variants } from "framer-motion";
+import { m, type Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
@@ -48,7 +48,7 @@ export function Reveal({
   amount = 0.3,
   as = "div",
 }: RevealProps) {
-  const MotionTag = motion[as];
+  const MotionTag = m[as];
   return (
     <MotionTag
       className={cn(className)}
@@ -79,7 +79,7 @@ export function StaggerGroup({
   amount = 0.2,
 }: StaggerProps) {
   return (
-    <motion.div
+    <m.div
       className={className}
       initial="hidden"
       whileInView="visible"
@@ -90,7 +90,7 @@ export function StaggerGroup({
       }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

@@ -69,8 +69,8 @@ export function trackEvent(name: string, params?: Params) {
 
 /**
  * One delegated listener for the site's calls to action, so components don't
- * need tracking code: any link to #contact (Coming Soon, Join the waitlist,
- * Contact) and any pricing plan link.
+ * need tracking code: any link to the #contact section (launch CTAs,
+ * Contact), from any page, and any pricing plan link.
  */
 function trackCtaClicks() {
   document.addEventListener(
@@ -86,7 +86,8 @@ function trackCtaClicks() {
         : link.closest("footer") ? "footer"
         : link.closest("section[id]")?.id ?? "page";
 
-      if (href === "#contact") {
+      // "#contact" on the homepage, "/#contact" from inner pages
+      if (href === "#contact" || href === "/#contact") {
         trackEvent("cta_click", { cta_label: label, cta_location: location });
       } else if (location === "pricing") {
         trackEvent("select_plan", { cta_label: label, link_url: href });

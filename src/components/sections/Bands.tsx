@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { bands } from "@/data/bands";
@@ -65,7 +65,7 @@ export function Bands() {
                   <img
                     key={b.id}
                     src={b.image}
-                    alt={i === index ? `PulzFit with ${b.name} band` : ""}
+                    alt={`PulzFit with ${b.name} band`}
                     aria-hidden={i !== index}
                     width={836}
                     height={1000}
@@ -87,7 +87,7 @@ export function Bands() {
           {/* Details + picker */}
           <div>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={band.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -111,7 +111,7 @@ export function Bands() {
                     <dd className="mt-0.5 font-semibold text-pulz-900">{band.fastening}</dd>
                   </div>
                 </dl>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
 
             <p id="band-picker-label" className="mt-8 text-sm font-medium text-pulz-900">

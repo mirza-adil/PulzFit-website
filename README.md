@@ -19,7 +19,8 @@ Light, luxury-wearable aesthetic with smooth scroll animations, glassmorphism, p
 ```bash
 npm install      # install dependencies
 npm run dev      # start the dev server (http://localhost:5173)
-npm run build    # type-check + build + prerender to /dist (static files)
+npm run build      # production: type-check + build + prerender to /dist; fails on any TODO_ placeholder
+npm run build:dev  # same, but only warns about TODO_ placeholders (for previews)
 npm run preview  # preview the production build
 npm run lint     # ESLint
 ```
@@ -30,9 +31,9 @@ Copy `.env.example` to `.env.local` (or set these in your host's build settings)
 
 | Variable | Purpose | If unset |
 | --- | --- | --- |
-| `VITE_CONTACT_ENDPOINT` | JSON POST endpoint for the contact form (e.g. Formspree) | Form opens the visitor's email app addressed to mirza@hobotech.fi |
+| `VITE_CONTACT_ENDPOINT` | JSON POST endpoint for the contact form (e.g. Formspree) | Form opens the visitor's email app addressed to `CONTACT_EMAIL` (src/lib/config.ts) |
 | `VITE_CHECKOUT_URL` | Store / checkout link for "Buy Now" (`?plan=` is appended for plans) | "Buy Now" scrolls to Pricing |
-| `SITE_URL` | Public origin for canonical URL, Open Graph, sitemap, llms.txt | `https://www.pulzfit.com` |
+| `SITE_URL` | Public origin for canonical URL, Open Graph, sitemap, llms.txt. Read from the **shell environment** by `scripts/prerender.mjs`, not from `.env` files | `https://www.pulzfit.com` |
 
 ## Deployment
 

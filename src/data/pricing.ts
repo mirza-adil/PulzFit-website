@@ -1,3 +1,5 @@
+import { launch } from "@/lib/launch";
+
 export interface PricingPlan {
   id: string;
   name: string;
@@ -21,6 +23,7 @@ export const pricingPlans: PricingPlan[] = [
     period: "free with bracelet",
     features: [
       "All core health sensors",
+      "Take and save ECG readings",
       "Heart rate & SpO₂",
       "Daily sleep score",
       "Step & activity tracking",
@@ -44,7 +47,7 @@ export const pricingPlans: PricingPlan[] = [
       "Advanced recovery & readiness",
       "Trends, reports & exports",
     ],
-    cta: "Start free trial",
+    cta: launch.planCta("PulzFit Plus"),
   },
   {
     id: "family",
@@ -60,6 +63,6 @@ export const pricingPlans: PricingPlan[] = [
       "Shared wellness dashboard",
       "Priority human support",
     ],
-    cta: "Choose Family",
+    cta: launch.planCta("Family"),
   },
 ];

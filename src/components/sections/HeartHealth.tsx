@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
 import { LineChart } from "@/components/visuals/LineChart";
 import { Counter } from "@/components/motion/Counter";
+import { ExampleData } from "@/components/ui/example-data";
 
 const vitals = [
   {
@@ -14,7 +15,8 @@ const vitals = [
     value: 58,
     unit: "BPM",
     color: pulzPalette.deep,
-    note: "Lower than 78% of users",
+    // No percentile claim: there is no user data or methodology to back one
+    note: "",
   },
   {
     icon: Heart,
@@ -141,7 +143,7 @@ export function HeartHealth() {
                   >
                     <v.icon className="h-5 w-5" />
                   </span>
-                  <span className="text-xs text-muted-foreground">{v.note}</span>
+                  {v.note && <span className="text-xs text-muted-foreground">{v.note}</span>}
                 </div>
                 <p className="mt-4 font-display text-4xl font-bold">
                   <Counter to={v.value} />
@@ -154,6 +156,7 @@ export function HeartHealth() {
             </Reveal>
           ))}
         </div>
+        <ExampleData className="mt-4" />
       </div>
     </section>
   );

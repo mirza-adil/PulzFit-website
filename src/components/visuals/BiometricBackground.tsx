@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 /**
  * Live-reading chips placed around the product (right half of the hero) so they
@@ -16,7 +16,7 @@ const metrics = [
 export function BiometricBackground() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <motion.div
+      <m.div
         className="absolute -left-32 top-10 h-[42rem] w-[42rem] rounded-full opacity-70 blur-[120px]"
         style={{
           background:
@@ -25,7 +25,7 @@ export function BiometricBackground() {
         animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
+      <m.div
         className="absolute -right-40 top-1/3 h-[40rem] w-[40rem] rounded-full opacity-60 blur-[120px]"
         style={{
           background:
@@ -34,7 +34,7 @@ export function BiometricBackground() {
         animate={{ x: [0, -50, 0], y: [0, 30, 0] }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
+      <m.div
         className="absolute bottom-0 left-1/3 h-[28rem] w-[28rem] rounded-full opacity-40 blur-[100px]"
         style={{
           background:
@@ -51,7 +51,7 @@ export function BiometricBackground() {
         viewBox="0 0 1200 160"
         preserveAspectRatio="none"
       >
-        <motion.path
+        <m.path
           d="M0 80 Q 150 10 300 80 T 600 80 T 900 80 T 1200 80"
           fill="none"
           stroke="url(#hero-wave)"
@@ -68,11 +68,11 @@ export function BiometricBackground() {
         </defs>
       </svg>
 
-      {metrics.map((m, i) => (
-        <motion.div
-          key={m.label}
+      {metrics.map((metric, i) => (
+        <m.div
+          key={metric.label}
           className="absolute hidden rounded-full border border-border bg-white/90 px-3 py-1.5 text-xs font-medium text-pulz-dark shadow-sm backdrop-blur-md lg:block"
-          style={{ left: m.left, top: m.top }}
+          style={{ left: metric.left, top: metric.top }}
           // Gentle float; opacity stays high so the reading never drops below legible contrast
           animate={{ y: [0, -10, 0], opacity: [0.85, 1, 0.85] }}
           transition={{
@@ -82,9 +82,12 @@ export function BiometricBackground() {
             ease: "easeInOut",
           }}
         >
-          {m.label}
-        </motion.div>
+          {metric.label}
+        </m.div>
       ))}
+      <span className="absolute bottom-[6%] right-[3%] hidden text-xs font-medium tracking-wide text-muted-foreground lg:block">
+        Example data
+      </span>
     </div>
   );
 }

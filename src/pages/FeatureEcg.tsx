@@ -1,33 +1,11 @@
-import { type ReactNode } from "react";
-import { ArrowRight, Check, X } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { Button } from "@/components/ui/button";
+import { Block, CanCannot, EmergencyNote, GuideByline, GuideExplore, GuideSources } from "@/components/guide/GuideParts";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
-import { ecgFaq, ecgUpdated } from "@/data/ecgPage";
-
-const updatedLabel = new Date(`${ecgUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
+import { ecgFaq, ecgHeadline, ecgPublished, ecgSources, ecgUpdated } from "@/data/ecgPage";
 
 const inlineLink =
   "font-medium text-pulz-ink underline decoration-pulz-300 underline-offset-4 hover:decoration-pulz-ink";
-
-function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-28 pt-14">
-      <h2 className="font-display text-3xl font-bold tracking-tight text-pulz-900 text-balance sm:text-4xl">
-        {title}
-      </h2>
-      <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg [&_strong]:font-semibold [&_strong]:text-pulz-900">
-        {children}
-      </div>
-    </section>
-  );
-}
 
 const can = [
   "Record your heart's electrical rhythm on demand, in about 30 seconds",
@@ -52,13 +30,9 @@ export function FeatureEcg() {
           <Breadcrumbs
             items={[{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: "ECG" }]}
           />
-          <span className="eyebrow mt-8">
-            <span>
-              Feature guide · Updated <time dateTime={ecgUpdated}>{updatedLabel}</time>
-            </span>
-          </span>
+          <span className="eyebrow mt-8">Feature guide</span>
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            ECG on PulzFit: single-lead heart rhythm checks on your wrist
+            {ecgHeadline}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             PulzFit can record a single-lead (Lead I) electrocardiogram, or ECG, whenever you choose
@@ -68,13 +42,17 @@ export function FeatureEcg() {
             device and can't diagnose a heart condition.
           </p>
 
-          <div className="glass mt-10 rounded-3xl p-6" aria-hidden>
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium">ECG · Lead I</span>
-              <span className="text-xs text-muted-foreground">Illustration</span>
+          <GuideByline published={ecgPublished} updated={ecgUpdated} />
+
+          <figure className="glass mt-10 rounded-3xl p-6">
+            <figcaption className="flex items-center justify-between text-sm">
+              <span className="font-medium">ECG · Lead I</span>{" "}
+              <span className="text-xs text-muted-foreground">illustration</span>
+            </figcaption>
+            <div role="img" aria-label="Illustration of a single-lead (Lead I) ECG trace">
+              <ECGTrace className="mt-4" height={120} />
             </div>
-            <ECGTrace className="mt-4" height={120} />
-          </div>
+          </figure>
         </div>
       </section>
 
@@ -95,6 +73,10 @@ export function FeatureEcg() {
         </Block>
 
         <Block id="how-to" title="How to take an ECG reading with PulzFit">
+          <p>
+            A reading takes about 30 seconds: sit still, start an ECG in the PulzFit app and stay
+            relaxed until it finishes.
+          </p>
           <ol className="list-decimal space-y-2 pl-6">
             <li>Sit down and rest your arm on a table or your lap.</li>
             <li>Start an ECG reading in the PulzFit app and follow the on-screen steps.</li>
@@ -108,30 +90,11 @@ export function FeatureEcg() {
         </Block>
 
         <Block id="can-cannot" title="What PulzFit's ECG can and can't tell you">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-2xl border border-pulz-200 bg-white p-5 shadow-card">
-              <h3 className="font-display text-lg font-semibold text-pulz-900">It can</h3>
-              <ul className="mt-3 space-y-2.5 text-sm">
-                {can.map((t) => (
-                  <li key={t} className="flex gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-pulz-ink" aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-pulz-200 bg-white p-5 shadow-card">
-              <h3 className="font-display text-lg font-semibold text-pulz-900">It can't</h3>
-              <ul className="mt-3 space-y-2.5 text-sm">
-                {cannot.map((t) => (
-                  <li key={t} className="flex gap-2.5">
-                    <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <p>
+            PulzFit's ECG can show whether your heart rhythm looked regular during a 30-second
+            reading; it can't diagnose a heart condition or detect a heart attack.
+          </p>
+          <CanCannot can={can} cannot={cannot} />
         </Block>
 
         <Block id="irregular" title="What to do if a reading is flagged as irregular">
@@ -171,28 +134,11 @@ export function FeatureEcg() {
           </div>
         </Block>
 
-        <section className="pt-14" aria-labelledby="related">
-          <h2 id="related" className="font-display text-2xl font-bold tracking-tight text-pulz-900">
-            Explore more
-          </h2>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <Button variant="outline" asChild>
-              <a href="/features/">All PulzFit features</a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href="/#pricing">Plans and pricing</a>
-            </Button>
-            <Button variant="gradient" asChild>
-              <a href="#contact" className="font-bold">
-                Get launch updates <ArrowRight className="h-4 w-4" />
-              </a>
-            </Button>
-          </div>
-          <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-            PulzFit is a wellness device. It is not a medical device and is not intended to diagnose,
-            treat, cure or prevent any disease. Pre-release specifications.
-          </p>
-        </section>
+        <GuideSources sources={ecgSources} />
+
+        <EmergencyNote />
+
+        <GuideExplore currentSlug="ecg" />
       </div>
 
       <ContactCTA />

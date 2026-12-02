@@ -1,5 +1,5 @@
 import { type ReactNode, useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { m, useMotionValue, useSpring } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 interface MagneticProps {
@@ -35,7 +35,7 @@ export function Magnetic({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={className}
       style={{ x: springX, y: springY }}
@@ -43,6 +43,6 @@ export function Magnetic({
       onMouseLeave={reset}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

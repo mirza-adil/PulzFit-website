@@ -1,9 +1,10 @@
-import { motion } from "framer-motion";
-import { healthFeatures } from "@/data/features";
+import { m } from "framer-motion";
+import { MEDICAL_NOTE, healthFeatures } from "@/data/features";
 import { MiniViz } from "@/components/visuals/MiniViz";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { StaggerGroup, staggerItem } from "@/components/motion/Reveal";
 import { textColorFor } from "@/lib/theme";
+import { ExampleData } from "@/components/ui/example-data";
 
 export function Features() {
   return (
@@ -17,7 +18,7 @@ export function Features() {
               <span className="text-gradient-brand">one bracelet</span>
             </>
           }
-          description="PulzFit packs precision sensors into a featherweight band — tracking ECG, heart rate, HRV, SpO₂, skin temperature, blood-pressure estimates, stress and sleep, continuously and effortlessly."
+          description="PulzFit packs its sensors into a featherweight band — tracking ECG, heart rate, HRV, SpO₂, skin temperature, blood-pressure estimates, stress and sleep, continuously and effortlessly."
         />
 
         <StaggerGroup
@@ -26,7 +27,7 @@ export function Features() {
           amount={0.05}
         >
           {healthFeatures.map((feature) => (
-            <motion.article
+            <m.article
               key={feature.id}
               variants={staggerItem}
               whileHover={{ y: -6 }}
@@ -63,13 +64,17 @@ export function Features() {
               <p className="relative mt-2 text-sm leading-relaxed text-muted-foreground">
                 {feature.description}
               </p>
+              {feature.medicalNote && (
+                <p className="relative mt-2 text-xs font-medium text-pulz-ink">{MEDICAL_NOTE}</p>
+              )}
 
               <div className="relative mt-5 opacity-70 transition-opacity duration-300 group-hover:opacity-100">
                 <MiniViz type={feature.viz} color={feature.accent} />
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </StaggerGroup>
+        <ExampleData className="mt-4">Values on the cards are example data</ExampleData>
       </div>
     </section>
   );

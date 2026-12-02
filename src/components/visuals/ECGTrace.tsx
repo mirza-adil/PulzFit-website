@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { pulzPalette } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +50,7 @@ export function ECGTrace({
             <stop offset="100%" stopColor={color} stopOpacity="1" />
           </linearGradient>
         </defs>
-        <motion.path
+        <m.path
           d={path}
           fill="none"
           stroke="url(#ecg-fade)"
@@ -66,7 +66,7 @@ export function ECGTrace({
       </svg>
       {/* Scan sweep: a full-width track moves so the % offsets span the whole chart
           (on the band itself, x% would only be % of its own 96px width). */}
-      <motion.div
+      <m.div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         animate={{ x: ["-15%", "100%"] }}
@@ -78,7 +78,7 @@ export function ECGTrace({
             background: `linear-gradient(90deg, transparent, ${pulzPalette.accent}38, transparent)`,
           }}
         />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

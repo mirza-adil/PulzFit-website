@@ -1,9 +1,10 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { BiometricBackground } from "@/components/visuals/BiometricBackground";
 import { ProductShowcase } from "@/components/visuals/ProductShowcase";
+import { launch } from "@/lib/launch";
 
 const stats = [
   { value: "12-15 days", label: "battery" },
@@ -38,15 +39,15 @@ export function Hero() {
 
             <p className="mt-6 max-w-xl animate-hero-rise text-lg leading-relaxed text-muted-foreground [animation-delay:160ms] sm:text-xl">
               The screenless AI health bracelet for complete wellness
-              monitoring — ECG, sleep, HRV and recovery tracking with
-              precision sensing on a single charge.
+              monitoring — ECG, sleep, HRV and recovery tracking on a
+              single charge.
             </p>
 
             <div className="mt-9 flex animate-hero-fade-up flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:items-center">
               <Magnetic className="w-full sm:w-auto">
                 <Button variant="gradient" size="lg" className="w-full sm:w-auto" asChild>
                   <a href="#contact" className="font-bold">
-                    Coming Soon <ArrowRight className="h-4 w-4" />
+                    {launch.cta} <ArrowRight className="h-4 w-4" />
                   </a>
                 </Button>
               </Magnetic>
@@ -79,7 +80,7 @@ export function Hero() {
         </div>
       </div>
 
-      <motion.a
+      <m.a
         href="#features"
         aria-label="Scroll to features"
         className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground md:flex"
@@ -88,13 +89,13 @@ export function Hero() {
         transition={{ delay: 1 }}
       >
         Scroll
-        <motion.span
+        <m.span
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.6, repeat: Infinity }}
         >
           <ChevronDown className="h-4 w-4" />
-        </motion.span>
-      </motion.a>
+        </m.span>
+      </m.a>
     </section>
   );
 }

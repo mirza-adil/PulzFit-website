@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePath, useSectionHref } from "@/lib/route";
+import { aboutReady } from "@/data/company";
+import { launch } from "@/lib/launch";
 
 const navLinks = [
   { label: "Features", id: "features" },
@@ -105,6 +107,20 @@ export function Navbar() {
               </a>
             );
           })}
+          {aboutReady && (
+            <a
+              href="/about/"
+              aria-current={path === "/about/" ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 xl:px-4",
+                path === "/about/"
+                  ? "bg-pulz-100 text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              About
+            </a>
+          )}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -112,7 +128,7 @@ export function Navbar() {
             <a href="#contact">Contact</a>
           </Button>
           <Button variant="gradient" size="sm" asChild>
-            <a href="#contact" className="font-bold">Coming Soon</a>
+            <a href="#contact" className="font-bold">{launch.ctaShort}</a>
           </Button>
         </div>
 
@@ -128,7 +144,7 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             className="fixed inset-0 top-[4.5rem] z-40 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -138,7 +154,7 @@ export function Navbar() {
               className="absolute inset-0 bg-background/80 backdrop-blur-xl"
               onClick={() => setOpen(false)}
             />
-            <motion.nav
+            <m.nav
               className="glass-strong absolute inset-x-4 top-2 rounded-3xl p-4"
               initial={{ y: -16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -164,16 +180,31 @@ export function Navbar() {
                   </a>
                 );
               })}
+              {aboutReady && (
+                <a
+                  href="/about/"
+                  onClick={() => setOpen(false)}
+                  aria-current={path === "/about/" ? "page" : undefined}
+                  className={cn(
+                    "block rounded-2xl px-4 py-3 text-base font-medium transition-colors",
+                    path === "/about/"
+                      ? "bg-pulz-100 text-foreground"
+                      : "text-foreground/90 hover:bg-pulz-100/60"
+                  )}
+                >
+                  About
+                </a>
+              )}
               <div className="mt-3 flex flex-col gap-2 px-1">
                 <Button variant="outline" asChild onClick={() => setOpen(false)}>
                   <a href="#contact">Contact</a>
                 </Button>
                 <Button variant="gradient" asChild onClick={() => setOpen(false)}>
-                  <a href="#contact" className="font-bold">Coming Soon</a>
+                  <a href="#contact" className="font-bold">{launch.ctaShort}</a>
                 </Button>
               </div>
-            </motion.nav>
-          </motion.div>
+            </m.nav>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

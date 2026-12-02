@@ -9,7 +9,7 @@ export const allFaqItems: FaqItem[] = [
   {
     question: "How accurate is PulzFit?",
     answer:
-      "PulzFit uses precision optical and electrical sensors validated against clinical reference devices. Heart-rate accuracy is within ±2 BPM at rest, and SpO₂ tracks within ±2% of pulse oximetry in most conditions.",
+      "PulzFit uses optical (PPG) and electrical (ECG) sensors, and readings are most reliable when you are still and the band sits snugly above the wrist bone. Movement, a loose fit, cold skin and tattoos can all reduce accuracy, as with any wrist wearable. PulzFit is a wellness device, so use a medical device such as a cuff or clinical pulse oximeter for medical decisions.",
   },
   {
     question: "What is the battery life?",

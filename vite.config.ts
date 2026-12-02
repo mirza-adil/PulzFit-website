@@ -4,8 +4,9 @@ import path from "path";
 
 const vendorChunks: Record<string, string[]> = {
   "react-vendor": ["react", "react-dom", "scheduler"],
-  "motion-vendor": ["framer-motion", "motion-dom", "motion-utils"],
-  "data-vendor": ["@tanstack", "react-hook-form", "@hookform", "zod"],
+  // framer-motion is deliberately not listed: forcing it into one chunk would pull the
+  // lazily loaded animation features (src/lib/motionFeatures.ts) back into the first load.
+  "form-vendor": ["react-hook-form"],
 };
 
 export default defineConfig(({ isSsrBuild }) => ({
