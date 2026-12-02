@@ -5,7 +5,7 @@ import { FeatureEcg } from "@/pages/FeatureEcg";
 import { NotFound } from "@/pages/NotFound";
 import { FeatureGuide } from "@/pages/FeatureGuide";
 import { About } from "@/pages/About";
-import { guides } from "@/data/guides";
+import { ecgGuide, guides } from "@/data/guides";
 import { pageJsonLd, siteDescription, siteJsonLd, siteTitle } from "@/seo";
 import { ecgHeadline, ecgPublished, ecgUpdated } from "@/data/ecgPage";
 import { clinicalReviewer, guideAuthor } from "@/data/company";
@@ -73,6 +73,7 @@ export const routes: SiteRoute[] = [
   },
   {
     ...ecg,
+    noindex: !ecgGuide.published,
     ogType: "article",
     jsonLd: pageJsonLd({
       ...ecg,
@@ -105,6 +106,7 @@ export const routes: SiteRoute[] = [
     };
     return {
       ...meta,
+      noindex: !g.published,
       ogType: "article",
       jsonLd: pageJsonLd({
         ...meta,

@@ -4,6 +4,10 @@
  *
  * Structure only: every TODO_CONTENT is body copy still to be written and
  * reviewed. Keep titles ≤ 60 characters and descriptions ≤ 155.
+ *
+ * `published: false` keeps a guide reachable by URL for previewing, but adds
+ * noindex, leaves it out of sitemap.xml and llms.txt, and feature cards link
+ * to the homepage section instead. Flip to true once the copy is final.
  */
 
 export const TODO_CONTENT = "TODO_CONTENT";
@@ -15,10 +19,14 @@ export interface GuideSection {
   paragraphs: string[];
 }
 
-export interface Guide {
+export interface GuideEntry {
   slug: string;
   /** Feature id in src/data/features.ts. */
   featureId: string;
+  published: boolean;
+}
+
+export interface Guide extends GuideEntry {
   /** Last breadcrumb item. */
   crumb: string;
   /** <title> */
@@ -44,9 +52,13 @@ const todo = (n = 2) => Array.from({ length: n }, () => TODO_CONTENT);
 
 const scaffoldDate = "2026-12-02";
 
+/** /features/ecg/ has its own page (FeatureEcg.tsx); listed here for its publishing state. */
+export const ecgGuide: GuideEntry = { slug: "ecg", featureId: "ecg", published: true };
+
 export const guides: Guide[] = [
   {
     slug: "hrv",
+    published: false,
     featureId: "hrv",
     crumb: "HRV",
     title: "PulzFit HRV: Heart-Rate Variability Tracking Explained",
@@ -71,6 +83,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "sleep-tracking",
+    published: false,
     featureId: "sleep",
     crumb: "Sleep tracking",
     title: "PulzFit Sleep Tracking: Stages and Nightly Sleep Score",
@@ -95,6 +108,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "spo2",
+    published: false,
     featureId: "spo2",
     crumb: "SpO₂",
     title: "PulzFit SpO₂: Overnight Blood Oxygen Tracking",
@@ -119,6 +133,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "family-health-monitoring",
+    published: false,
     featureId: "family",
     crumb: "Family health monitoring",
     title: "PulzFit Family Health Monitoring: Share and Get Alerts",
@@ -145,3 +160,6 @@ export const guides: Guide[] = [
 ];
 
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug);
+
+/** Every guide, including ECG, with its publishing state. */
+export const allGuides: GuideEntry[] = [ecgGuide, ...guides];
