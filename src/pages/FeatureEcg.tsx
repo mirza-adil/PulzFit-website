@@ -1,11 +1,8 @@
-import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { Block, CanCannot, EmergencyNote, GuideByline, GuideSources } from "@/components/guide/GuideParts";
-import { Button } from "@/components/ui/button";
+import { Block, CanCannot, EmergencyNote, GuideByline, GuideExplore, GuideSources } from "@/components/guide/GuideParts";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
 import { ecgFaq, ecgHeadline, ecgPublished, ecgSources, ecgUpdated } from "@/data/ecgPage";
-import { launch } from "@/lib/launch";
 
 const inlineLink =
   "font-medium text-pulz-ink underline decoration-pulz-300 underline-offset-4 hover:decoration-pulz-ink";
@@ -141,28 +138,7 @@ export function FeatureEcg() {
 
         <EmergencyNote />
 
-        <section className="pt-14" aria-labelledby="related">
-          <h2 id="related" className="font-display text-2xl font-bold tracking-tight text-pulz-900">
-            Explore more
-          </h2>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <Button variant="outline" asChild>
-              <a href="/features/">All PulzFit features</a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href="/#pricing">Plans and pricing</a>
-            </Button>
-            <Button variant="gradient" asChild>
-              <a href="#contact" className="font-bold">
-                {launch.cta} <ArrowRight className="h-4 w-4" />
-              </a>
-            </Button>
-          </div>
-          <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-            PulzFit is a wellness device. It is not a medical device and is not intended to diagnose,
-            treat, cure or prevent any disease. Pre-release specifications.
-          </p>
-        </section>
+        <GuideExplore currentSlug="ecg" />
       </div>
 
       <ContactCTA />

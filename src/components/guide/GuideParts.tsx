@@ -1,5 +1,8 @@
 import { type ReactNode } from "react";
-import { AlertTriangle, Check, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, Check, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { allGuides } from "@/data/guides";
+import { launch } from "@/lib/launch";
 import { clinicalReviewer, clinicalReviewerCredentials, guideAuthor } from "@/data/company";
 import { formatGuideDate } from "@/lib/date";
 
@@ -100,5 +103,67 @@ export function GuideSources({ sources }: { sources: string[] }) {
         ))}
       </ol>
     </Block>
+  );
+}
+
+/** FAQ block: question as H3, answer as a paragraph (no FAQPage schema). */
+export function GuideFaq({ title, items }: { title: string; items: { question: string; answer: string }[] }) {
+  return (
+    <Block id="faq" title={title}>
+      <div className="space-y-6">
+        {items.map((f, i) => (
+          <div key={i}>
+            <h3 className="font-display text-lg font-semibold text-pulz-900">{f.question}</h3>
+            <p className="mt-2">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </Block>
+  );
+}
+
+/**
+ * Related guides, the main CTA and the wellness disclaimer. Only published guides are
+ * linked, so readers never land on a page that is still placeholder copy.
+ */
+export function GuideExplore({ currentSlug }: { currentSlug: string }) {
+  const related = allGuides.filter((g) => g.published && g.slug !== currentSlug);
+  return (
+    <section className="pt-14" aria-labelledby="related">
+      <h2 id="related" className="font-display text-2xl font-bold tracking-tight text-pulz-900">
+        Explore more
+      </h2>
+      {related.length > 0 && (
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base">
+          {related.map((g) => (
+            <li key={g.slug}>
+              <a
+                href={`/features/${g.slug}/`}
+                className="font-medium text-pulz-ink underline decoration-pulz-300 underline-offset-4 hover:decoration-pulz-ink"
+              >
+                {g.crumb} guide
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <Button variant="outline" asChild>
+          <a href="/features/">All PulzFit features</a>
+        </Button>
+        <Button variant="outline" asChild>
+          <a href="/#pricing">Plans and pricing</a>
+        </Button>
+        <Button variant="gradient" asChild>
+          <a href="#contact" className="font-bold">
+            {launch.cta} <ArrowRight className="h-4 w-4" />
+          </a>
+        </Button>
+      </div>
+      <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
+        PulzFit is a wellness device. It is not a medical device and is not intended to diagnose,
+        treat, cure or prevent any disease. Pre-release specifications.
+      </p>
+    </section>
   );
 }

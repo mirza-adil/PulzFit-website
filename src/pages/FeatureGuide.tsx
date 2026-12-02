@@ -1,28 +1,31 @@
-import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { Block, CanCannot, EmergencyNote } from "@/components/guide/GuideParts";
-import { formatGuideDate } from "@/lib/date";
-import { Button } from "@/components/ui/button";
+import {
+  Block,
+  CanCannot,
+  EmergencyNote,
+  GuideByline,
+  GuideExplore,
+  GuideFaq,
+  GuideSources,
+} from "@/components/guide/GuideParts";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { guides, type GuideSection } from "@/data/guides";
-import { launch } from "@/lib/launch";
 import { usePath } from "@/lib/route";
 
-function Sections({ items }: { items: GuideSection[] }) {
+function Section({ section }: { section: GuideSection }) {
   return (
-    <>
-      {items.map((s) => (
-        <Block key={s.id} id={s.id} title={s.title}>
-          {s.paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </Block>
+    <Block id={section.id} title={section.title}>
+      {section.paragraphs.map((p, i) => (
+        <p key={i}>{p}</p>
       ))}
-    </>
+    </Block>
   );
 }
 
-/** Feature guide template, modelled on /features/ecg/. Content comes from src/data/guides.ts. */
+/**
+ * Feature guide template, modelled on /features/ecg/. Content comes from
+ * src/data/guides.ts; the route adds BreadcrumbList + MedicalWebPage JSON-LD.
+ */
 export function FeatureGuide() {
   const path = usePath();
   const guide = guides.find((g) => `/features/${g.slug}/` === path);
@@ -36,51 +39,33 @@ export function FeatureGuide() {
           <Breadcrumbs
             items={[{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: guide.crumb }]}
           />
-          <span className="eyebrow mt-8">
-            <span>
-              Feature guide · Updated <time dateTime={guide.updated}>{formatGuideDate(guide.updated)}</time>
-            </span>
-          </span>
+          <span className="eyebrow mt-8">Feature guide</span>
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {guide.h1}
           </h1>
+          {/* Definition-first: the opening paragraph answers "what is it?" */}
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{guide.intro}</p>
+          <GuideByline published={guide.datePublished} updated={guide.updated} />
         </div>
       </section>
 
       <div className="container max-w-3xl pb-20 md:pb-28">
-        <Sections items={guide.sections} />
+        <Section section={guide.whatIs} />
+        <Section section={guide.howItWorks} />
 
         <Block id="can-cannot" title={guide.canCannotTitle}>
           <CanCannot can={guide.can} cannot={guide.cannot} />
         </Block>
 
-        <Sections items={guide.moreSections} />
+        <Section section={guide.whenToSeeDoctor} />
+
+        <GuideFaq title={`${guide.crumb} FAQ`} items={guide.faq} />
+
+        <GuideSources sources={guide.sources} />
 
         <EmergencyNote />
 
-        <section className="pt-14" aria-labelledby="related">
-          <h2 id="related" className="font-display text-2xl font-bold tracking-tight text-pulz-900">
-            Explore more
-          </h2>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button variant="outline" asChild>
-              <a href="/features/">All PulzFit features</a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href="/#pricing">Plans and pricing</a>
-            </Button>
-            <Button variant="gradient" asChild>
-              <a href="#contact" className="font-bold">
-                {launch.cta} <ArrowRight className="h-4 w-4" />
-              </a>
-            </Button>
-          </div>
-          <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
-            PulzFit is a wellness device. It is not a medical device and is not intended to diagnose,
-            treat, cure or prevent any disease. Pre-release specifications.
-          </p>
-        </section>
+        <GuideExplore currentSlug={guide.slug} />
       </div>
 
       <ContactCTA />
