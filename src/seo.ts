@@ -33,8 +33,44 @@ const productId = (siteUrl: string) => `${siteUrl}/#product`;
 
 const person = (name: string) => ({ "@type": "Person", name });
 
-/** Placeholder values (TODO_...) must never reach structured data as if they were facts. */
-const isPlaceholder = (value: string) => value.includes("TODO_");
+/**
+ * Placeholder values (TODO_...) must never reach structured data as if they were facts.
+ * Applied once to every graph: drops placeholder strings, then any array, object or
+ * Person/ContactPoint left without its required value, so a missing fact means a
+ * missing property rather than a wrong one.
+ */
+const isPlaceholder = (value: unknown) => typeof value === "string" && value.includes("TODO_");
+
+/** Placeholders left out of JSON-LD, reported by scripts/prerender.mjs so they aren't forgotten. */
+export const omittedPlaceholders = new Set<string>();
+
+function withoutPlaceholders<T>(value: T): T | undefined {
+  if (isPlaceholder(value)) {
+    for (const [token] of (value as string).matchAll(/TODO_[A-Z0-9_]+/g)) omittedPlaceholders.add(token);
+    return undefined;
+  }
+  if (Array.isArray(value)) {
+    const items = value.map(withoutPlaceholders).filter((v) => v !== undefined);
+    return (items.length ? items : undefined) as T | undefined;
+  }
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value)
+      .map(([k, v]) => [k, withoutPlaceholders(v)] as const)
+      .filter(([, v]) => v !== undefined);
+    const node = Object.fromEntries(entries) as Record<string, unknown>;
+    // A typed node with nothing but its @type (e.g. a Person whose name was a placeholder) says nothing
+    if ("@type" in node && Object.keys(node).length === 1) return undefined;
+    // A contact point without any way to contact is not one
+    if (node["@type"] === "ContactPoint" && !node.email && !node.telephone && !node.url) return undefined;
+    return node as T;
+  }
+  return value;
+}
+
+const graphOf = (nodes: Node[]) => ({
+  "@context": "https://schema.org",
+  "@graph": nodes.map((n) => withoutPlaceholders(n)).filter(Boolean),
+});
 
 /** Sitewide Organization node. Included in every page's graph. */
 export function organizationNode(siteUrl: string): Node {
@@ -58,59 +94,56 @@ export function organizationNode(siteUrl: string): Node {
 
 /** Homepage: Organization, WebSite, WebPage and Product. */
 export function siteJsonLd(siteUrl: string) {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      organizationNode(siteUrl),
-      {
-        "@type": "WebSite",
-        "@id": websiteId(siteUrl),
-        name: company.brand,
-        url: `${siteUrl}/`,
-        publisher: { "@id": orgId(siteUrl) },
-        inLanguage: "en",
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${siteUrl}/#webpage`,
-        url: `${siteUrl}/`,
-        name: siteTitle,
-        description: siteDescription,
-        inLanguage: "en",
-        isPartOf: { "@id": websiteId(siteUrl) },
-        about: { "@id": productId(siteUrl) },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/og-image.png`, width: 1200, height: 630 },
-      },
-      {
-        "@type": "Product",
-        "@id": productId(siteUrl),
-        name: company.brand,
-        description: productSummary,
-        image: [`${siteUrl}/og-image.png`, `${siteUrl}${heroImage}`],
-        brand: { "@type": "Brand", name: company.brand },
-        category: "Wearable health tracker",
-        additionalProperty: specs
-          .filter((s) => s.schema)
-          .map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
-        manufacturer: { "@id": orgId(siteUrl) },
-        ...(schemaAvailability
-          ? {
-              offers: {
-                "@type": "Offer",
-                price: String(productPrice),
-                priceCurrency: "EUR",
-                availability: schemaAvailability,
-                url: `${siteUrl}/#pricing`,
-                seller: { "@id": orgId(siteUrl) },
-                // TODO_CONFIRM_SHIPPING_RETURNS: the site claims free shipping, 30-day returns and a
-                // 2-year warranty (ContactCTA). Add shippingDetails and hasMerchantReturnPolicy here
-                // only once those terms are confirmed and published.
-              },
-            }
-          : {}),
-      },
-    ],
-  };
+  return graphOf([
+    organizationNode(siteUrl),
+    {
+      "@type": "WebSite",
+      "@id": websiteId(siteUrl),
+      name: company.brand,
+      url: `${siteUrl}/`,
+      publisher: { "@id": orgId(siteUrl) },
+      inLanguage: "en",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: `${siteUrl}/`,
+      name: siteTitle,
+      description: siteDescription,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId(siteUrl) },
+      about: { "@id": productId(siteUrl) },
+      primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/og-image.png`, width: 1200, height: 630 },
+    },
+    {
+      "@type": "Product",
+      "@id": productId(siteUrl),
+      name: company.brand,
+      description: productSummary,
+      image: [`${siteUrl}/og-image.png`, `${siteUrl}${heroImage}`],
+      brand: { "@type": "Brand", name: company.brand },
+      category: "Wearable health tracker",
+      additionalProperty: specs
+        .filter((s) => s.schema)
+        .map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
+      manufacturer: { "@id": orgId(siteUrl) },
+      ...(schemaAvailability
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: String(productPrice),
+              priceCurrency: "EUR",
+              availability: schemaAvailability,
+              url: `${siteUrl}/#pricing`,
+              seller: { "@id": orgId(siteUrl) },
+              // TODO_CONFIRM_SHIPPING_RETURNS: ContactCTA shows free shipping, 30-day returns and a
+              // 2-year warranty once launch.showPurchaseTerms is on. Add shippingDetails and
+              // hasMerchantReturnPolicy here only once those terms are confirmed and published.
+            },
+          }
+        : {}),
+    },
+  ]);
 }
 
 interface PageJsonLdInput {
@@ -152,7 +185,7 @@ export function pageJsonLd(input: PageJsonLdInput) {
     } else {
       webPage.about = { "@id": productId(siteUrl) };
     }
-    if (input.article && !isPlaceholder(input.article.reviewedBy)) {
+    if (input.article) {
       // reviewedBy belongs to WebPage in schema.org, not Article
       webPage.reviewedBy = person(input.article.reviewedBy);
     }
@@ -178,7 +211,7 @@ export function pageJsonLd(input: PageJsonLdInput) {
         "@id": `${url}#article`,
         headline: input.article.headline,
         description: input.description,
-        ...(isPlaceholder(input.article.author) ? {} : { author: person(input.article.author) }),
+        author: person(input.article.author),
         publisher: { "@id": orgId(siteUrl) },
         datePublished: input.article.datePublished,
         dateModified: input.updated,
@@ -189,6 +222,6 @@ export function pageJsonLd(input: PageJsonLdInput) {
       });
     }
 
-    return { "@context": "https://schema.org", "@graph": graph };
+    return graphOf(graph);
   };
 }

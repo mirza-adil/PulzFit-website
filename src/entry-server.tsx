@@ -11,6 +11,7 @@ export { routes };
 export { productPrice, pricingPlans } from "./data/pricing";
 export { launch, LAUNCH_STATUS, needsCheckout } from "./lib/launch";
 export { CHECKOUT_URL } from "./lib/config";
+export { omittedPlaceholders } from "./seo";
 
 /** Build-time render of one route, used by scripts/prerender.mjs. */
 export function render(path: string): string {

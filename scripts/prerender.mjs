@@ -23,6 +23,7 @@ const {
   LAUNCH_STATUS,
   needsCheckout,
   CHECKOUT_URL,
+  omittedPlaceholders,
 } =
   await import(pathToFileURL(ssrEntry).href);
 
@@ -196,6 +197,13 @@ const stale = routes
 if (stale.length) {
   console.warn("\n⚠ Pages edited after their `updated` date (sitemap lastmod). Bump it in src/routes.ts if the change was meaningful:");
   for (const { r, changed } of stale) console.warn(`  ${r.path}  updated ${r.updated}, files changed ${changed}`);
+}
+
+// Structured data drops placeholders instead of publishing them (src/seo.ts). That is safe to
+// ship, but the facts are still missing, so list them (warning only, never fails the build).
+const schemaOnly = [...omittedPlaceholders].filter((t) => !todos.has(t)).sort();
+if (schemaOnly.length) {
+  console.warn(`\n⚠ Left out of structured data until filled: ${schemaOnly.join(", ")}`);
 }
 
 if (todos.size) {
