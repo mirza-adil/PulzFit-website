@@ -3,11 +3,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { healthFeatures } from "@/data/features";
 import { textColorFor } from "@/lib/theme";
-
-/** Feature ids that have their own in-depth page. Add an entry as each guide is published. */
-const guides: Record<string, string> = {
-  ecg: "/features/ecg/",
-};
+import { featureHref, hasGuide } from "@/lib/featureLinks";
 
 /** Hub groups. Each intro is written for this page (not reused from the homepage). */
 const groups: { id: string; title: string; intro: string; features: string[] }[] = [
@@ -73,7 +69,7 @@ export function FeaturesHub() {
                     .map((id) => healthFeatures.find((f) => f.id === id))
                     .filter((f): f is (typeof healthFeatures)[number] => Boolean(f))
                     .map((f) => {
-                      const guide = guides[f.id];
+                      const guide = hasGuide(f);
                       return (
                         <li
                           key={f.id}
@@ -86,20 +82,14 @@ export function FeaturesHub() {
                             <f.icon className="h-6 w-6" aria-hidden />
                           </div>
                           <h3 className="mt-5 font-display text-lg font-semibold tracking-tight">
-                            {guide ? (
-                              <a href={guide} className="after:absolute after:inset-0 hover:text-pulz-ink">
-                                {f.title}
-                              </a>
-                            ) : (
-                              f.title
-                            )}
+                            <a href={featureHref(f)} className="after:absolute after:inset-0 hover:text-pulz-ink">
+                              {f.title}
+                            </a>
                           </h3>
                           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.description}</p>
-                          {guide && (
-                            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-pulz-ink">
-                              Read the guide <ArrowRight className="h-4 w-4" aria-hidden />
-                            </span>
-                          )}
+                          <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-pulz-ink">
+                            {guide ? "Read the guide" : "Learn more"} <ArrowRight className="h-4 w-4" aria-hidden />
+                          </span>
                         </li>
                       );
                     })}

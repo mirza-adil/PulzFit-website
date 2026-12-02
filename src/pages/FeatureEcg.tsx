@@ -1,34 +1,17 @@
-import { type ReactNode } from "react";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { Block, CanCannot, EmergencyNote } from "@/components/guide/GuideParts";
+import { formatGuideDate } from "@/lib/date";
 import { Button } from "@/components/ui/button";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
 import { ecgFaq, ecgHeadline, ecgUpdated } from "@/data/ecgPage";
 import { launch } from "@/lib/launch";
 
-const updatedLabel = new Date(`${ecgUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
+const updatedLabel = formatGuideDate(ecgUpdated);
 
 const inlineLink =
   "font-medium text-pulz-ink underline decoration-pulz-300 underline-offset-4 hover:decoration-pulz-ink";
-
-function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-28 pt-14">
-      <h2 className="font-display text-3xl font-bold tracking-tight text-pulz-900 text-balance sm:text-4xl">
-        {title}
-      </h2>
-      <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg [&_strong]:font-semibold [&_strong]:text-pulz-900">
-        {children}
-      </div>
-    </section>
-  );
-}
 
 const can = [
   "Record your heart's electrical rhythm on demand, in about 30 seconds",
@@ -111,30 +94,7 @@ export function FeatureEcg() {
         </Block>
 
         <Block id="can-cannot" title="What PulzFit's ECG can and can't tell you">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-2xl border border-pulz-200 bg-white p-5 shadow-card">
-              <h3 className="font-display text-lg font-semibold text-pulz-900">It can</h3>
-              <ul className="mt-3 space-y-2.5 text-sm">
-                {can.map((t) => (
-                  <li key={t} className="flex gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-pulz-ink" aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-pulz-200 bg-white p-5 shadow-card">
-              <h3 className="font-display text-lg font-semibold text-pulz-900">It can't</h3>
-              <ul className="mt-3 space-y-2.5 text-sm">
-                {cannot.map((t) => (
-                  <li key={t} className="flex gap-2.5">
-                    <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <CanCannot can={can} cannot={cannot} />
         </Block>
 
         <Block id="irregular" title="What to do if a reading is flagged as irregular">
@@ -173,6 +133,8 @@ export function FeatureEcg() {
             ))}
           </div>
         </Block>
+
+        <EmergencyNote />
 
         <section className="pt-14" aria-labelledby="related">
           <h2 id="related" className="font-display text-2xl font-bold tracking-tight text-pulz-900">

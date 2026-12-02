@@ -30,6 +30,10 @@ export interface HealthFeature {
   accent: string;
   viz: VizType;
   metric?: string;
+  /** URL slug: the guide lives at /features/<slug>/ once it exists. */
+  slug: string;
+  /** Homepage section to link to while the guide isn't built. */
+  section: string;
   /** Hidden from the site for now; set to false (or remove) to show again */
   hidden?: boolean;
 }
@@ -37,6 +41,8 @@ export interface HealthFeature {
 export const allHealthFeatures: HealthFeature[] = [
   {
     id: "ecg",
+    slug: "ecg",
+    section: "heart",
     title: "ECG Heart Health Analysis",
     description:
       "Single-lead ECG captures your heart's electrical rhythm and flags irregularities in seconds.",
@@ -47,6 +53,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "hr",
+    slug: "heart-rate",
+    section: "heart",
     title: "Heart Rate Monitoring",
     description:
       "Continuous 24/7 heart-rate tracking with beat-by-beat accuracy, day and night.",
@@ -57,6 +65,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "hrv",
+    slug: "hrv",
+    section: "heart",
     title: "HRV Monitoring",
     description:
       "Heart-rate variability reveals your nervous-system balance and readiness to perform.",
@@ -67,6 +77,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "bp",
+    slug: "blood-pressure",
+    section: "heart",
     title: "Blood Pressure Monitoring",
     description:
       "Cuffless, on-demand blood-pressure estimates powered by optical pulse-wave analysis.",
@@ -77,6 +89,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "spo2",
+    slug: "spo2",
+    section: "features",
     title: "Blood Oxygen (SpO₂)",
     description:
       "Track blood-oxygen saturation overnight to understand breathing and recovery quality.",
@@ -87,6 +101,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "temp",
+    slug: "body-temperature",
+    section: "features",
     title: "Body Temperature",
     description:
       "Continuous skin-temperature sensing surfaces subtle shifts before you feel them.",
@@ -97,6 +113,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "sleep",
+    slug: "sleep-tracking",
+    section: "sleep",
     title: "Scientific Sleep Monitoring",
     description:
       "Stage-by-stage sleep analysis across light, deep and REM with a nightly sleep score.",
@@ -107,6 +125,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "stress",
+    slug: "stress",
+    section: "features",
     title: "Stress Monitoring",
     description:
       "Real-time stress index derived from HRV and skin response keeps you in balance.",
@@ -117,6 +137,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "womens",
+    slug: "womens-health",
+    section: "features",
     title: "Women's Health & Cycle",
     description:
       "Temperature-based menstrual and fertility insights with predictive cycle tracking.",
@@ -127,6 +149,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "meds",
+    slug: "medication-reminders",
+    section: "features",
     title: "Medication Reminders",
     description:
       "Smart, adaptive reminders ensure you never miss a dose, synced across your devices.",
@@ -137,6 +161,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "family",
+    slug: "family-health-monitoring",
+    section: "family",
     title: "Remote Family Care",
     description:
       "Share live health status with loved ones and get notified the moment something matters.",
@@ -147,6 +173,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "alerts",
+    slug: "smart-alerts",
+    section: "features",
     title: "Smart Health Alerts",
     description:
       "AI watches your baselines around the clock and alerts you to meaningful changes.",
@@ -157,6 +185,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "blood",
+    slug: "blood-components",
+    section: "features",
     hidden: true,
     title: "Blood Component Monitoring",
     description:
@@ -168,6 +198,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "glucose",
+    slug: "blood-sugar",
+    section: "features",
     hidden: true,
     title: "Non-Invasive Blood Sugar",
     description:
@@ -179,6 +211,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "body-comp",
+    slug: "body-composition",
+    section: "features",
     hidden: true,
     title: "Body Composition Analysis",
     description:
@@ -190,6 +224,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "bmi",
+    slug: "bmi",
+    section: "features",
     hidden: true,
     title: "BMI Monitoring",
     description:
@@ -201,6 +237,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "body-fat",
+    slug: "body-fat",
+    section: "features",
     hidden: true,
     title: "Body Fat Percentage",
     description:

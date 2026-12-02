@@ -3,6 +3,8 @@ import { Home } from "@/pages/Home";
 import { FeaturesHub } from "@/pages/FeaturesHub";
 import { FeatureEcg } from "@/pages/FeatureEcg";
 import { NotFound } from "@/pages/NotFound";
+import { FeatureGuide } from "@/pages/FeatureGuide";
+import { guides } from "@/data/guides";
 import { pageJsonLd, siteDescription, siteJsonLd, siteTitle } from "@/seo";
 import { ecgHeadline, ecgPublished, ecgUpdated } from "@/data/ecgPage";
 import { clinicalReviewer, guideAuthor } from "@/data/company";
@@ -29,8 +31,8 @@ const featuresHub = {
   path: "/features/",
   title: "PulzFit Features: ECG, Sleep, HRV, SpO₂ & More",
   description:
-    "Everything the PulzFit screenless health bracelet tracks: ECG, heart rate, HRV, SpO₂, skin temperature, sleep, stress and family care, with in-depth guides.",
-  updated: "2026-11-15",
+    "Everything the PulzFit health bracelet tracks: ECG, heart rate, HRV, SpO₂, skin temperature, sleep, stress and family care, with in-depth guides.",
+  updated: "2026-12-02",
 };
 
 const ecg = {
@@ -75,6 +77,29 @@ export const routes: SiteRoute[] = [
     }),
     Component: FeatureEcg,
   },
+  ...guides.map((g): SiteRoute => {
+    const meta = {
+      path: `/features/${g.slug}/`,
+      title: g.title,
+      description: g.description,
+      updated: g.updated,
+    };
+    return {
+      ...meta,
+      ogType: "article",
+      jsonLd: pageJsonLd({
+        ...meta,
+        breadcrumbs: [{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: g.crumb }],
+        article: {
+          headline: g.h1,
+          author: guideAuthor,
+          reviewedBy: clinicalReviewer,
+          datePublished: g.datePublished,
+        },
+      }),
+      Component: FeatureGuide,
+    };
+  }),
 ];
 
 /** Branded 404. nginx serves dist/404.html with status 404 for unknown paths (error_page 404). */
