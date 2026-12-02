@@ -11,7 +11,7 @@ export const ecgUpdated = "2026-12-03";
 
 /** Which plan includes ECG. Confirmed by the founder 2026-12-03. */
 export const ECG_PLAN_ANSWER =
-  "Yes, Essential users can take and save ECG readings. PulzFit Plus adds deep ECG and HRV analysis, the AI Health Coach and unlimited history.";
+  "Essential users can take and save ECG readings. PulzFit Plus adds deep ECG and HRV analysis, the AI Health Coach and unlimited history.";
 
 /** First publication date. Fill in from the deploy history; don't guess. */
 export const ecgPublished = "TODO_DATE_PUBLISHED";
