@@ -22,6 +22,9 @@ export const productSummary =
 
 export const siteDescription = `${productSummary} ${launch.metaCta}`;
 
+/** Shorter, social-first line for og:description / twitter:description (≤ 110 chars). */
+export const siteSocialDescription = `Screenless health bracelet for ECG, HRV, sleep and SpO₂, with a 12–15 day battery. ${launch.metaCta}`;
+
 /** Main product image shown in the hero (ProductShowcase). */
 export const heroImage = "/pulzfit-product-clean.webp";
 

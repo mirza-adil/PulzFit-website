@@ -6,7 +6,7 @@ import { NotFound } from "@/pages/NotFound";
 import { FeatureGuide } from "@/pages/FeatureGuide";
 import { About } from "@/pages/About";
 import { ecgGuide, guides } from "@/data/guides";
-import { pageJsonLd, siteDescription, siteJsonLd, siteTitle } from "@/seo";
+import { pageJsonLd, siteDescription, siteJsonLd, siteSocialDescription, siteTitle } from "@/seo";
 import { ecgHeadline, ecgPublished, ecgUpdated } from "@/data/ecgPage";
 import { clinicalReviewer, guideAuthor } from "@/data/company";
 import { normalizePath } from "@/lib/route";
@@ -16,6 +16,11 @@ export interface SiteRoute {
   path: string;
   title: string;
   description: string;
+  /**
+   * og:description / twitter:description: a shorter, social-first line (≤ 110 chars),
+   * different from the meta description. Required on indexable pages (the build checks).
+   */
+  socialDescription?: string;
   ogType: "website" | "article";
   /** Date the page's content last changed (YYYY-MM-DD). Used as sitemap <lastmod>. */
   updated: string;
@@ -38,12 +43,14 @@ const featuresHub = {
   title: "PulzFit Features: ECG, Sleep, HRV, SpO₂ & More",
   description:
     "Everything the PulzFit health bracelet tracks: ECG, heart rate, HRV, SpO₂, skin temperature, sleep, stress and family care, with in-depth guides.",
+  socialDescription: "Every PulzFit feature in one place: ECG, heart rate, HRV, SpO₂, sleep, stress and family care.",
   updated: "2026-12-03",
 };
 
 interface GuideMeta {
   slug: string;
   title: string;
+  socialDescription?: string;
   description: string;
   updated: string;
   /** Last breadcrumb item. */
@@ -63,6 +70,8 @@ function guideRoute(g: GuideMeta): SiteRoute {
     path: `/features/${g.slug}/`,
     title: g.title,
     description: g.description,
+    // Guides without their own social line use the H1, which is short and question-free
+    socialDescription: g.socialDescription ?? g.headline,
     updated: g.updated,
   };
   return {
@@ -91,7 +100,8 @@ const about = {
   title: "About PulzFit: The Team Behind the Health Bracelet",
   description:
     "The story behind PulzFit, the team building the screenless AI health bracelet, our company details in Finland and how to get in touch.",
-  updated: "2026-12-02",
+  socialDescription: "Meet the team behind PulzFit, the screenless health bracelet, and find out how to reach us.",
+  updated: "2026-12-03",
 };
 
 export const routes: SiteRoute[] = [
@@ -99,6 +109,7 @@ export const routes: SiteRoute[] = [
     path: "/",
     title: siteTitle,
     description: siteDescription,
+    socialDescription: siteSocialDescription,
     ogType: "website",
     updated: "2026-12-03",
     sources: ["src/pages/Home.tsx", "src/data/specs.ts", "src/data/pricing.ts", "src/data/faq.ts"],
@@ -120,6 +131,7 @@ export const routes: SiteRoute[] = [
     title: "PulzFit ECG: Single-Lead Heart Rhythm Checks",
     description:
       "How PulzFit's single-lead ECG works, how to take a 30-second reading, what it can and can't detect, and what to do if a reading is flagged as irregular.",
+    socialDescription: "How PulzFit's 30-second single-lead ECG works, and what it can and can't tell you about your heart.",
     updated: ecgUpdated,
     crumb: "ECG",
     medicalTopic: { "@type": "MedicalTest", name: "Electrocardiography" },

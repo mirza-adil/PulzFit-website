@@ -61,6 +61,9 @@ for (const r of prerenderRoutes) {
   if (r.noindex) continue;
   if (r.title.length > 60) routeErrors.push(`${r.path}: title is ${r.title.length} chars (max 60)`);
   if (r.description.length > 160) routeErrors.push(`${r.path}: description is ${r.description.length} chars (max 160)`);
+  if (!r.socialDescription) routeErrors.push(`${r.path}: socialDescription missing (og/twitter line, max 110)`);
+  else if (r.socialDescription.length > 110) routeErrors.push(`${r.path}: socialDescription is ${r.socialDescription.length} chars (max 110)`);
+  else if (r.socialDescription === r.description) routeErrors.push(`${r.path}: socialDescription must differ from the meta description`);
 }
 if (routeErrors.length) fail(`Route metadata problems:\n  ${routeErrors.join("\n  ")}`);
 
@@ -110,12 +113,13 @@ for (const route of prerenderRoutes) {
     "<!--robots-->": route.noindex ? '<meta name="robots" content="noindex, follow" />' : "",
     __SITE_TITLE__: escapeAttr(route.title),
     __SITE_DESCRIPTION__: escapeAttr(route.description),
+    __SOCIAL_DESCRIPTION__: escapeAttr(route.socialDescription ?? route.description),
     __OG_TYPE__: route.ogType,
     __PAGE_URL__: pageUrl,
     __SITE_URL__: siteUrl,
   };
   const html = page.replace(
-    /<!--app-html-->|<!--seo-jsonld-->|<!--robots-->|__(?:SITE_TITLE|SITE_DESCRIPTION|OG_TYPE|PAGE_URL|SITE_URL)__/g,
+    /<!--app-html-->|<!--seo-jsonld-->|<!--robots-->|__(?:SITE_TITLE|SITE_DESCRIPTION|SOCIAL_DESCRIPTION|OG_TYPE|PAGE_URL|SITE_URL)__/g,
     (token) => tokens[token]
   );
 
