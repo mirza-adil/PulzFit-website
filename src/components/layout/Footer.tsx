@@ -1,6 +1,7 @@
 import { Instagram, Twitter, Youtube, Linkedin, Mail } from "lucide-react";
 import { Logo } from "./Logo";
-import { CONTACT_EMAIL } from "@/lib/config";
+import { PUBLIC_EMAIL } from "@/lib/config";
+import { aboutReady } from "@/data/company";
 import { useSectionHref } from "@/lib/route";
 
 const columns = [
@@ -25,10 +26,8 @@ const columns = [
       { label: "Contact Us", section: "contact" },
     ],
   },
-  {
-    title: "Company",
-    links: [{ label: "About PulzFit", href: "/about/" }],
-  },
+  // Linked only once /about/ has real company facts (src/data/company.ts)
+  ...(aboutReady ? [{ title: "Company", links: [{ label: "About PulzFit", href: "/about/" }] }] : []),
 ];
 
 /** Social links are hidden until real profile URLs exist: add them below and set this to true. */
@@ -46,7 +45,14 @@ export function Footer() {
   return (
     <footer className="relative border-t border-pulz-200 bg-background">
       <div className="container py-16">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div
+          className={
+            // Literal class names so Tailwind generates both layouts
+            aboutReady
+              ? "grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]"
+              : "grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(2,1fr)]"
+          }
+        >
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -103,15 +109,17 @@ export function Footer() {
             © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
             PulzFit. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-1.5 transition-colors hover:text-foreground"
-            >
-              <Mail className="h-4 w-4" />
-              {CONTACT_EMAIL}
-            </a>
-          </div>
+          {PUBLIC_EMAIL && (
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a
+                href={`mailto:${PUBLIC_EMAIL}`}
+                className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+              >
+                <Mail className="h-4 w-4" />
+                {PUBLIC_EMAIL}
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </footer>

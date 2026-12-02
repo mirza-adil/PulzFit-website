@@ -1,3 +1,5 @@
+import { isFilled } from "@/lib/placeholder";
+
 /**
  * Single source of truth for availability messaging. Every CTA label, the status
  * badge, the specs table, llms.txt and the Product schema offer are derived
@@ -13,6 +15,15 @@ export const LAUNCH_STATUS: LaunchStatus = "waitlist";
 
 /** Human-readable ship date, e.g. "March 2027". */
 export const SHIP_DATE = "TODO_SHIP_DATE";
+
+/**
+ * Free shipping / 30-day returns / 2-year warranty are purchase terms. Set this to the
+ * date legal confirmed them (YYYY-MM-DD); until then the badges stay hidden.
+ */
+export const PURCHASE_TERMS_CONFIRMED = "TODO_CONFIRM_SHIPPING_RETURNS";
+
+/** Ship date wording, or nothing while SHIP_DATE is a placeholder. */
+const hasShipDate = isFilled(SHIP_DATE);
 
 interface LaunchCopy {
   /** Main CTA (hero, guide pages). */
@@ -40,7 +51,7 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
   waitlist: {
     cta: "Join the waitlist",
     ctaShort: "Join the waitlist",
-    badge: `Coming ${SHIP_DATE}`,
+    badge: hasShipDate ? `Coming ${SHIP_DATE}` : "Coming soon",
     formSubmit: "Join the waitlist",
     planCta: () => "Join the waitlist",
     metaCta: "Join the PulzFit waitlist.",
@@ -49,9 +60,9 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
     showPurchaseTerms: false,
   },
   preorder: {
-    cta: `Pre-order — ships ${SHIP_DATE}`,
+    cta: hasShipDate ? `Pre-order — ships ${SHIP_DATE}` : "Pre-order",
     ctaShort: "Pre-order",
-    badge: `Pre-order · ships ${SHIP_DATE}`,
+    badge: hasShipDate ? `Pre-order · ships ${SHIP_DATE}` : "Pre-order",
     formSubmit: "Join the pre-order list",
     planCta: (name) => `Pre-order with ${name}`,
     metaCta: "Pre-order PulzFit.",
@@ -70,7 +81,13 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
   },
 };
 
-export const launch = copy[LAUNCH_STATUS];
+const status = copy[LAUNCH_STATUS];
+
+export const launch: LaunchCopy = {
+  ...status,
+  // Purchase terms need both a status that sells and legally confirmed terms
+  showPurchaseTerms: status.showPurchaseTerms && isFilled(PURCHASE_TERMS_CONFIRMED),
+};
 
 /** The one availability label (badge, specs row, llms.txt). Derived from LAUNCH_STATUS. */
 export const AVAILABILITY_LABEL = launch.badge;

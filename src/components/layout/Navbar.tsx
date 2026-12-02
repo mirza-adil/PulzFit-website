@@ -5,6 +5,7 @@ import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePath, useSectionHref } from "@/lib/route";
+import { aboutReady } from "@/data/company";
 import { launch } from "@/lib/launch";
 
 const navLinks = [
@@ -106,18 +107,20 @@ export function Navbar() {
               </a>
             );
           })}
-          <a
-            href="/about/"
-            aria-current={path === "/about/" ? "page" : undefined}
-            className={cn(
-              "rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 xl:px-4",
-              path === "/about/"
-                ? "bg-pulz-100 text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            About
-          </a>
+          {aboutReady && (
+            <a
+              href="/about/"
+              aria-current={path === "/about/" ? "page" : undefined}
+              className={cn(
+                "rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 xl:px-4",
+                path === "/about/"
+                  ? "bg-pulz-100 text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              About
+            </a>
+          )}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -177,19 +180,21 @@ export function Navbar() {
                   </a>
                 );
               })}
-              <a
-                href="/about/"
-                onClick={() => setOpen(false)}
-                aria-current={path === "/about/" ? "page" : undefined}
-                className={cn(
-                  "block rounded-2xl px-4 py-3 text-base font-medium transition-colors",
-                  path === "/about/"
-                    ? "bg-pulz-100 text-foreground"
-                    : "text-foreground/90 hover:bg-pulz-100/60"
-                )}
-              >
-                About
-              </a>
+              {aboutReady && (
+                <a
+                  href="/about/"
+                  onClick={() => setOpen(false)}
+                  aria-current={path === "/about/" ? "page" : undefined}
+                  className={cn(
+                    "block rounded-2xl px-4 py-3 text-base font-medium transition-colors",
+                    path === "/about/"
+                      ? "bg-pulz-100 text-foreground"
+                      : "text-foreground/90 hover:bg-pulz-100/60"
+                  )}
+                >
+                  About
+                </a>
+              )}
               <div className="mt-3 flex flex-col gap-2 px-1">
                 <Button variant="outline" asChild onClick={() => setOpen(false)}>
                   <a href="#contact">Contact</a>

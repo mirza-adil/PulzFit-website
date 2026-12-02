@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Block } from "@/components/guide/GuideParts";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { company } from "@/data/company";
-import { CONTACT_EMAIL } from "@/lib/config";
+import { PUBLIC_EMAIL } from "@/lib/config";
 
 const details = [
   { label: "Legal entity", value: company.legalName },
@@ -24,13 +24,13 @@ export function About() {
           <h1 className="mt-8 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             About PulzFit
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">TODO_ABOUT_INTRO</p>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{company.aboutIntro}</p>
         </div>
       </section>
 
       <div className="container max-w-3xl pb-20 md:pb-28">
         <Block id="story" title="Our story">
-          <p>TODO_OUR_STORY</p>
+          <p>{company.story}</p>
         </Block>
 
         <Block id="team" title="Team">
@@ -52,20 +52,22 @@ export function About() {
           </dl>
         </Block>
 
-        <Block id="contact-us" title="Contact">
-          <p>
-            For press, partnerships or questions about PulzFit, email us and we'll get back to you.
-          </p>
-          <p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-2 font-medium text-pulz-ink underline decoration-pulz-300 underline-offset-4 hover:decoration-pulz-ink"
-            >
-              <Mail className="h-4 w-4" aria-hidden />
-              {CONTACT_EMAIL}
-            </a>
-          </p>
-        </Block>
+        {PUBLIC_EMAIL && (
+          <Block id="contact-us" title="Contact">
+            <p>
+              For press, partnerships or questions about PulzFit, email us and we'll get back to you.
+            </p>
+            <p>
+              <a
+                href={`mailto:${PUBLIC_EMAIL}`}
+                className="inline-flex items-center gap-2 font-medium text-pulz-ink underline decoration-pulz-300 underline-offset-4 hover:decoration-pulz-ink"
+              >
+                <Mail className="h-4 w-4" aria-hidden />
+                {PUBLIC_EMAIL}
+              </a>
+            </p>
+          </Block>
+        )}
       </div>
 
       <ContactCTA />

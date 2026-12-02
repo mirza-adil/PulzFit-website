@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTACT_EMAIL, CONTACT_ENDPOINT, PRIVACY_PATH } from "@/lib/config";
+import { CONTACT_ENDPOINT, PRIVACY_PATH, PUBLIC_EMAIL } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { launch } from "@/lib/launch";
 
@@ -43,15 +43,17 @@ type SubmitResult = { via: "api" | "email" };
 /**
  * Sends the message to VITE_CONTACT_ENDPOINT (JSON POST, Formspree-compatible).
  * Without an endpoint, opens the visitor's email client with the message pre-filled
- * so nothing is silently lost.
+ * so nothing is silently lost. With neither an endpoint nor a published email there is
+ * nowhere to send it, so it fails visibly (production builds require one of the two).
  */
 async function submitContact(values: FormValues): Promise<SubmitResult> {
   if (!CONTACT_ENDPOINT) {
+    if (!PUBLIC_EMAIL) throw new Error("No contact endpoint or email configured");
     const subject = encodeURIComponent(`PulzFit sign-up: ${values.name}`);
     const body = encodeURIComponent(
       `${values.message || "Please keep me updated about PulzFit."}\n\n— ${values.name} (${values.email})`
     );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${PUBLIC_EMAIL}?subject=${subject}&body=${body}`;
     return { via: "email" };
   }
 
@@ -164,7 +166,7 @@ export function ContactCTA() {
                       </h3>
                       <p className="mt-2 text-sm text-muted-foreground">
                         {result.via === "email"
-                          ? `Your email app should have opened with your message — just hit send. Or write to us at ${CONTACT_EMAIL}.`
+                          ? `Your email app should have opened with your message — just hit send. Or write to us at ${PUBLIC_EMAIL}.`
                           : "Thanks for reaching out. We'll be in touch shortly."}
                       </p>
                       <Button
@@ -296,10 +298,17 @@ export function ContactCTA() {
 
                       {status === "error" && (
                         <p role="alert" className="text-center text-xs font-medium text-red-700">
-                          Something went wrong. Please try again or email{" "}
-                          <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>
-                            {CONTACT_EMAIL}
-                          </a>
+                          Something went wrong. Please try again
+                          {PUBLIC_EMAIL ? (
+                            <>
+                              {" "}or email{" "}
+                              <a className="underline" href={`mailto:${PUBLIC_EMAIL}`}>
+                                {PUBLIC_EMAIL}
+                              </a>
+                            </>
+                          ) : (
+                            " later"
+                          )}
                           .
                         </p>
                       )}

@@ -2,7 +2,7 @@
 // Runs after `vite build` (client) and `vite build --ssr` (server bundle).
 // "/" → dist/index.html, "/compare/x/" → dist/compare/x/index.html.
 // Output is still a plain static site; no server is needed at runtime.
-import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -24,7 +24,8 @@ const {
   LAUNCH_STATUS,
   needsCheckout,
   CHECKOUT_URL,
-  omittedPlaceholders,
+  PUBLIC_EMAIL,
+  CONTACT_ENDPOINT,
 } =
   await import(pathToFileURL(ssrEntry).href);
 
@@ -70,10 +71,11 @@ if (routeErrors.length) fail(`Route metadata problems:\n  ${routeErrors.join("\n
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
 /**
- * TODO_ placeholders found in generated files, reported at the end of the build.
- * Production builds (NODE_ENV=production, i.e. `npm run build`) fail on any;
- * `npm run build:dev` only warns. STRICT_TODOS=1/0 overrides either way.
- * noindex pages (unpublished guides, 404) and HTML comments are not checked.
+ * Publishing guard. Placeholders are fine in source (components hide unfilled fields,
+ * JSON-LD drops them, unpublished pages are noindex), but a TODO_ token must never be
+ * published. Production builds (NODE_ENV=production, i.e. `npm run build`) fail if one
+ * appears in the HTML or JSON-LD of an indexable page, or in llms.txt; `npm run build:dev`
+ * only warns. STRICT_TODOS=1/0 overrides either way. noindex pages may keep TODOs.
  */
 const strictTodos =
   process.env.STRICT_TODOS !== undefined
@@ -220,19 +222,34 @@ if (stale.length) {
   for (const { r, changed } of stale) console.warn(`  ${r.path}  updated ${r.updated}, files changed ${changed}`);
 }
 
-// Structured data drops placeholders instead of publishing them (src/seo.ts). That is safe to
-// ship, but the facts are still missing, so list them (warning only, never fails the build).
-const schemaOnly = [...omittedPlaceholders].filter((t) => !todos.has(t)).sort();
-if (schemaOnly.length) {
-  console.warn(`\n⚠ Left out of structured data until filled: ${schemaOnly.join(", ")}`);
+// Every placeholder still in the source, published or not, as a to-do list (warning only)
+const srcTodos = new Map();
+for (const entry of await readdir(path.join(root, "src"), { recursive: true })) {
+  if (!/\.(ts|tsx)$/.test(entry)) continue;
+  const text = await readFile(path.join(root, "src", entry), "utf8");
+  for (const [token] of text.matchAll(/TODO_[A-Z0-9_]+/g)) {
+    if (!srcTodos.has(token)) srcTodos.set(token, new Set());
+    srcTodos.get(token).add(`src/${entry}`);
+  }
+}
+const unpublished = [...srcTodos].filter(([t]) => !todos.has(t)).sort(([a], [b]) => a.localeCompare(b));
+if (unpublished.length) {
+  console.warn(`\n⚠ ${unpublished.length} placeholders not published yet (hidden, noindex or left out of JSON-LD). Fill when ready:`);
+  for (const [token, files] of unpublished) console.warn(`  ${token}  (${[...files].join(", ")})`);
 }
 
+const problems = [];
 if (todos.size) {
+  problems.push(`${todos.size} TODO_ placeholders would be published on indexable pages / llms.txt:`);
+  for (const [token, files] of [...todos].sort()) problems.push(`  ${token}  (${[...files].join(", ")})`);
+}
+// The waitlist form needs somewhere to send sign-ups: an endpoint, or a real email for mailto
+if (!CONTACT_ENDPOINT && !PUBLIC_EMAIL) {
+  problems.push("The waitlist form has nowhere to send sign-ups: set VITE_CONTACT_ENDPOINT, or a real CONTACT_EMAIL (src/lib/config.ts).");
+}
+if (problems.length) {
   const log = strictTodos ? console.error : console.warn;
-  log(`\n${strictTodos ? "✗" : "⚠"} ${todos.size} TODO_ placeholders on indexable pages / llms.txt. Fill them before deploying:`);
-  for (const [token, files] of [...todos].sort()) {
-    log(`  ${token}  (${[...files].join(", ")})`);
-  }
+  log(`\n${strictTodos ? "✗" : "⚠"} ${problems.join("\n")}`);
   if (strictTodos) {
     log("Production build: failing. Use `npm run build:dev` (or STRICT_TODOS=0) to build anyway.");
     process.exit(1);

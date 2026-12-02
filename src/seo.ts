@@ -1,5 +1,6 @@
 import { productPrice } from "@/data/pricing";
 import { CONTACT_EMAIL } from "@/lib/config";
+import { isPlaceholder } from "@/lib/placeholder";
 import { specs } from "@/data/specs";
 import { company } from "@/data/company";
 import { launch, schemaAvailability } from "@/lib/launch";
@@ -42,7 +43,6 @@ const person = (name: string) => ({ "@type": "Person", name });
  * Person/ContactPoint left without its required value, so a missing fact means a
  * missing property rather than a wrong one.
  */
-const isPlaceholder = (value: unknown) => typeof value === "string" && value.includes("TODO_");
 
 /** Placeholders left out of JSON-LD, reported by scripts/prerender.mjs so they aren't forgotten. */
 export const omittedPlaceholders = new Set<string>();
@@ -147,8 +147,8 @@ export function siteJsonLd(siteUrl: string) {
               availability: schemaAvailability,
               url: `${siteUrl}/#pricing`,
               seller: { "@id": orgId(siteUrl) },
-              // TODO_CONFIRM_SHIPPING_RETURNS: ContactCTA shows free shipping, 30-day returns and a
-              // 2-year warranty once launch.showPurchaseTerms is on. Add shippingDetails and
+              // Free shipping, 30-day returns and a 2-year warranty show in ContactCTA only once
+              // PURCHASE_TERMS_CONFIRMED (src/lib/launch.ts) is set. Add shippingDetails and
               // hasMerchantReturnPolicy here only once those terms are confirmed and published.
             },
           }

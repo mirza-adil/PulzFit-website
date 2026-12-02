@@ -8,7 +8,7 @@ import { About } from "@/pages/About";
 import { ecgGuide, guides } from "@/data/guides";
 import { pageJsonLd, siteDescription, siteJsonLd, siteSocialDescription, siteTitle } from "@/seo";
 import { ecgHeadline, ecgPublished, ecgUpdated } from "@/data/ecgPage";
-import { clinicalReviewer, guideAuthor } from "@/data/company";
+import { aboutReady, clinicalReviewer, guideAuthor } from "@/data/company";
 import { normalizePath } from "@/lib/route";
 
 export interface SiteRoute {
@@ -142,6 +142,8 @@ export const routes: SiteRoute[] = [
   }),
   {
     ...about,
+    // Placeholder facts until company.ts is filled: preview by URL only
+    noindex: !aboutReady,
     ogType: "website",
     sources: ["src/pages/About.tsx", "src/data/company.ts"],
     jsonLd: pageJsonLd({

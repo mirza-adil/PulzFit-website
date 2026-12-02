@@ -5,6 +5,7 @@ import { allGuides } from "@/data/guides";
 import { launch } from "@/lib/launch";
 import { clinicalReviewer, clinicalReviewerCredentials, guideAuthor } from "@/data/company";
 import { formatGuideDate } from "@/lib/date";
+import { isFilled } from "@/lib/placeholder";
 
 /** A question-style H2 section in a feature guide. */
 export function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -68,19 +69,34 @@ export function EmergencyNote() {
   );
 }
 
-/** A date for the byline; placeholders (TODO_...) are shown as-is so they're easy to spot. */
+/** A YYYY-MM-DD date as "3 December 2026". */
 function BylineDate({ date }: { date: string }) {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) ? <time dateTime={date}>{formatGuideDate(date)}</time> : <>{date}</>;
 }
 
-/** Author, medical reviewer and dates for a health guide. */
+/**
+ * Author, medical reviewer and dates for a health guide. Only filled fields render:
+ * until the author, reviewer and publish date exist it shows just "Updated <date>".
+ */
 export function GuideByline({ published, updated }: { published: string; updated: string }) {
+  const reviewer = isFilled(clinicalReviewer)
+    ? [clinicalReviewer, clinicalReviewerCredentials].filter(isFilled).join(", ")
+    : "";
   const rows = [
-    { label: "Author", value: guideAuthor },
-    { label: "Medically reviewed by", value: `${clinicalReviewer}, ${clinicalReviewerCredentials}` },
-    { label: "Published", value: <BylineDate date={published} /> },
-    { label: "Updated", value: <BylineDate date={updated} /> },
-  ];
+    { label: "Author", value: isFilled(guideAuthor) ? guideAuthor : null },
+    { label: "Medically reviewed by", value: reviewer || null },
+    { label: "Published", value: isFilled(published) ? <BylineDate date={published} /> : null },
+    { label: "Updated", value: isFilled(updated) ? <BylineDate date={updated} /> : null },
+  ].filter((r) => r.value !== null);
+  if (rows.length === 0) return null;
+
+  if (rows.length === 1) {
+    return (
+      <p className="mt-6 text-sm text-muted-foreground">
+        {rows[0].label} {rows[0].value}
+      </p>
+    );
+  }
   return (
     <dl className="mt-8 grid gap-x-8 gap-y-3 rounded-2xl border border-pulz-200 bg-white/70 p-5 text-sm sm:grid-cols-2">
       {rows.map((r) => (
@@ -95,10 +111,13 @@ export function GuideByline({ published, updated }: { published: string; updated
 
 /** Numbered source list at the end of a health guide. */
 export function GuideSources({ sources }: { sources: string[] }) {
+  // Hidden until real sources replace the TODO_SOURCES placeholder
+  const filled = sources.filter(isFilled);
+  if (filled.length === 0) return null;
   return (
     <Block id="sources" title="Sources">
       <ol className="list-decimal space-y-2 pl-6 text-base">
-        {sources.map((s, i) => (
+        {filled.map((s, i) => (
           <li key={i}>{s}</li>
         ))}
       </ol>
