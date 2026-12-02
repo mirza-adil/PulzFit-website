@@ -90,17 +90,21 @@ export function siteJsonLd(siteUrl: string) {
           .filter((s) => s.schema)
           .map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
         manufacturer: { "@id": orgId(siteUrl) },
-        offers: {
-          "@type": "Offer",
-          price: String(productPrice),
-          priceCurrency: "EUR",
-          availability: schemaAvailability,
-          url: `${siteUrl}/#pricing`,
-          seller: { "@id": orgId(siteUrl) },
-          // TODO_CONFIRM_SHIPPING_RETURNS: the site claims free shipping, 30-day returns and a
-          // 2-year warranty (ContactCTA). Add shippingDetails and hasMerchantReturnPolicy here
-          // only once those terms are confirmed and published.
-        },
+        ...(schemaAvailability
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: String(productPrice),
+                priceCurrency: "EUR",
+                availability: schemaAvailability,
+                url: `${siteUrl}/#pricing`,
+                seller: { "@id": orgId(siteUrl) },
+                // TODO_CONFIRM_SHIPPING_RETURNS: the site claims free shipping, 30-day returns and a
+                // 2-year warranty (ContactCTA). Add shippingDetails and hasMerchantReturnPolicy here
+                // only once those terms are confirmed and published.
+              },
+            }
+          : {}),
       },
     ],
   };

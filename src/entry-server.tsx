@@ -9,7 +9,8 @@ import { routes, notFoundRoute } from "./routes";
 export const prerenderRoutes = [...routes, notFoundRoute];
 export { routes };
 export { productPrice, pricingPlans } from "./data/pricing";
-export { launch } from "./lib/launch";
+export { launch, LAUNCH_STATUS, needsCheckout } from "./lib/launch";
+export { CHECKOUT_URL } from "./lib/config";
 
 /** Build-time render of one route, used by scripts/prerender.mjs. */
 export function render(path: string): string {

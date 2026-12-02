@@ -12,7 +12,17 @@ const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
 
 const siteUrl = (process.env.SITE_URL || "https://www.pulzfit.com").replace(/\/+$/, "");
 
-const { render, routes, prerenderRoutes, productPrice, pricingPlans, launch } = await import(pathToFileURL(ssrEntry).href);
+const { render, routes, prerenderRoutes, productPrice, pricingPlans, launch, LAUNCH_STATUS, needsCheckout, CHECKOUT_URL } =
+  await import(pathToFileURL(ssrEntry).href);
+
+// Never advertise pre-orders or sales without somewhere to actually buy
+if (needsCheckout && !CHECKOUT_URL) {
+  console.error(
+    `✗ LAUNCH_STATUS is "${LAUNCH_STATUS}" but VITE_CHECKOUT_URL is not set. ` +
+      `Set the checkout URL or use LAUNCH_STATUS = "waitlist" (src/lib/launch.ts).`
+  );
+  process.exit(1);
+}
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 

@@ -1,12 +1,15 @@
 /**
  * Single source of truth for availability messaging. Every CTA label, the status
- * badge, the specs table, llms.txt and the Product schema `availability` are
- * derived from these two constants, so they can't drift apart.
+ * badge, the specs table, llms.txt and the Product schema offer are derived
+ * from these two constants, so they can't drift apart.
+ *
+ * "preorder" and "available" need a checkout: scripts/prerender.mjs fails the
+ * build if either is set while VITE_CHECKOUT_URL is empty.
  */
 
 export type LaunchStatus = "waitlist" | "preorder" | "available";
 
-export const LAUNCH_STATUS: LaunchStatus = "preorder";
+export const LAUNCH_STATUS: LaunchStatus = "waitlist";
 
 /** Human-readable ship date, e.g. "March 2027". */
 export const SHIP_DATE = "TODO_SHIP_DATE";
@@ -24,18 +27,20 @@ interface LaunchCopy {
   planCta: (planName: string) => string;
   /** Closing sentence of the meta description. */
   metaCta: string;
-  schemaAvailability: string;
+  /** Product offer availability; null omits `offers` from the Product schema. */
+  schemaAvailability: string | null;
 }
 
 const copy: Record<LaunchStatus, LaunchCopy> = {
   waitlist: {
     cta: "Join the waitlist",
     ctaShort: "Join the waitlist",
-    badge: "Coming soon",
+    badge: `Coming ${SHIP_DATE}`,
     formSubmit: "Join the waitlist",
-    planCta: (name) => `Join the waitlist for ${name}`,
+    planCta: () => "Join the waitlist",
     metaCta: "Join the PulzFit waitlist.",
-    schemaAvailability: "https://schema.org/PreSale",
+    // Nothing can be bought yet, so the Product carries no offer
+    schemaAvailability: null,
   },
   preorder: {
     cta: `Pre-order — ships ${SHIP_DATE}`,
@@ -58,4 +63,7 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
 };
 
 export const launch = copy[LAUNCH_STATUS];
+
+/** Statuses that sell something and therefore need VITE_CHECKOUT_URL. */
+export const needsCheckout = (["preorder", "available"] as LaunchStatus[]).includes(LAUNCH_STATUS);
 export const schemaAvailability = launch.schemaAvailability;
