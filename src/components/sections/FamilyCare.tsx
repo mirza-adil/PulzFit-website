@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { GlassBackdrop } from "@/components/visuals/GlassBackdrop";
 import {
   Users,
@@ -80,14 +80,14 @@ export function FamilyCare() {
               ))}
 
               {/* member nodes */}
-              {members.map((m, i) => {
+              {members.map((member, i) => {
                 const angle = (i / members.length) * Math.PI * 2 - Math.PI / 2;
                 const radius = 38;
                 const x = 50 + Math.cos(angle) * radius;
                 const y = 50 + Math.sin(angle) * radius;
                 return (
-                  <motion.div
-                    key={m.name}
+                  <m.div
+                    key={member.name}
                     className="absolute flex flex-col items-center"
                     // x/y as motion values so the centring offset survives the scale animation
                     style={{
@@ -104,14 +104,14 @@ export function FamilyCare() {
                     <div
                       className="flex h-14 w-14 items-center justify-center rounded-full border-2 text-sm font-semibold backdrop-blur-md"
                       style={{
-                        borderColor: `${m.color}66`,
-                        background: `${m.color}1a`,
-                        color: m.color,
+                        borderColor: `${member.color}66`,
+                        background: `${member.color}1a`,
+                        color: member.color,
                       }}
                     >
-                      {m.initials}
+                      {member.initials}
                     </div>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </div>

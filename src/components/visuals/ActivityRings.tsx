@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +46,7 @@ export function ActivityRings({
               stroke={`${ring.color}22`}
               strokeWidth={stroke}
             />
-            <motion.circle
+            <m.circle
               cx={size / 2}
               cy={size / 2}
               r={radius}

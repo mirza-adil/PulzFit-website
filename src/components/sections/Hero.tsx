@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -80,7 +80,7 @@ export function Hero() {
         </div>
       </div>
 
-      <motion.a
+      <m.a
         href="#features"
         aria-label="Scroll to features"
         className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground md:flex"
@@ -89,13 +89,13 @@ export function Hero() {
         transition={{ delay: 1 }}
       >
         Scroll
-        <motion.span
+        <m.span
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.6, repeat: Infinity }}
         >
           <ChevronDown className="h-4 w-4" />
-        </motion.span>
-      </motion.a>
+        </m.span>
+      </m.a>
     </section>
   );
 }

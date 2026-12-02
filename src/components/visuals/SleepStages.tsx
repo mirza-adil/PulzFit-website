@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type Stage = "awake" | "rem" | "light" | "deep";
@@ -65,7 +65,7 @@ export function SleepStages({ className }: { className?: string }) {
             const top =
               (3 - stageMeta[seg.stage].level) * (rowHeight + gap);
             return (
-              <motion.div
+              <m.div
                 key={i}
                 className="absolute rounded-md"
                 style={{

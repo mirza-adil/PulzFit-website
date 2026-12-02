@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
@@ -141,7 +141,7 @@ export function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             className="fixed inset-0 top-[4.5rem] z-40 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -151,7 +151,7 @@ export function Navbar() {
               className="absolute inset-0 bg-background/80 backdrop-blur-xl"
               onClick={() => setOpen(false)}
             />
-            <motion.nav
+            <m.nav
               className="glass-strong absolute inset-x-4 top-2 rounded-3xl p-4"
               initial={{ y: -16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -198,8 +198,8 @@ export function Navbar() {
                   <a href="#contact" className="font-bold">{launch.ctaShort}</a>
                 </Button>
               </div>
-            </motion.nav>
-          </motion.div>
+            </m.nav>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

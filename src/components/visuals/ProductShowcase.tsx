@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -71,7 +71,7 @@ export function ProductShowcase() {
 
   return (
     // Outer layer: gentle idle float + the 3D perspective for the tilt layer inside
-    <motion.div
+    <m.div
       ref={ref}
       className="relative mx-auto w-full max-w-md"
       style={{ perspective: 1100 }}
@@ -79,7 +79,7 @@ export function ProductShowcase() {
       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
     >
       {/* Inner layer: leans toward the mouse cursor */}
-      <motion.div className="relative will-change-transform" style={tilt}>
+      <m.div className="relative will-change-transform" style={tilt}>
       <img
         src="/pulzfit-product-clean.webp"
         alt="PulzFit bracelet, front and side views: 42 mm tall, 27 mm wide, 8 mm thin, with a 260 mm woven strap"
@@ -129,7 +129,7 @@ export function ProductShowcase() {
           </text>
         </g>
       </svg>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { GlassBackdrop } from "@/components/visuals/GlassBackdrop";
 import {
   Sparkles,
@@ -103,21 +103,21 @@ export function AICoach() {
               </div>
 
               <div className="mt-6 space-y-3">
-                {chat.map((m, i) => (
-                  <motion.div
+                {chat.map((msg, i) => (
+                  <m.div
                     key={i}
                     initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.25, duration: 0.5 }}
                     className={
-                      m.role === "ai"
+                      msg.role === "ai"
                         ? "max-w-[85%] rounded-2xl rounded-tl-sm border border-pulz-200 bg-pulz-100/60 p-3.5 text-sm"
                         : "ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-gradient-to-br from-pulz-deep to-pulz-dark p-3.5 text-sm text-white"
                     }
                   >
-                    {m.text}
-                  </motion.div>
+                    {msg.text}
+                  </m.div>
                 ))}
               </div>
 

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useId } from "react";
 import { pulzPalette } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -51,7 +51,7 @@ export function LineChart({
         </linearGradient>
       </defs>
       {fill && (
-        <motion.path
+        <m.path
           d={areaPath}
           fill={`url(#area-${id})`}
           initial={{ opacity: 0 }}
@@ -60,7 +60,7 @@ export function LineChart({
           transition={{ duration: 1, delay: 0.4 }}
         />
       )}
-      <motion.path
+      <m.path
         d={linePath}
         fill="none"
         stroke={color}
@@ -74,7 +74,7 @@ export function LineChart({
         transition={{ duration: 1.6, ease: "easeInOut" }}
       />
       {points.map((p, i) => (
-        <motion.circle
+        <m.circle
           key={i}
           cx={p[0]}
           cy={p[1]}

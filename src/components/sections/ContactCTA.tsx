@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { GlassBackdrop } from "@/components/visuals/GlassBackdrop";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
@@ -143,20 +143,20 @@ export function ContactCTA() {
               <div className="glass-strong rounded-3xl p-6 md:p-8">
                 <AnimatePresence mode="wait">
                   {result ? (
-                    <motion.div
+                    <m.div
                       key="success"
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       className="flex flex-col items-center justify-center py-10 text-center"
                     >
-                      <motion.div
+                      <m.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ type: "spring", stiffness: 200 }}
                         className="flex h-16 w-16 items-center justify-center rounded-full bg-pulz-500/15 text-pulz-ink"
                       >
                         <CheckCircle2 className="h-8 w-8" />
-                      </motion.div>
+                      </m.div>
                       <h3 className="mt-5 font-display text-xl font-bold">
                         {result.via === "email"
                           ? "Almost there!"
@@ -174,9 +174,9 @@ export function ContactCTA() {
                       >
                         Send another message
                       </Button>
-                    </motion.div>
+                    </m.div>
                   ) : (
-                    <motion.form
+                    <m.form
                       key="form"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -303,7 +303,7 @@ export function ContactCTA() {
                           .
                         </p>
                       )}
-                    </motion.form>
+                    </m.form>
                   )}
                 </AnimatePresence>
               </div>

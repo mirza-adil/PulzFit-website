@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { productPrice } from "@/data/pricing";
 import { launch } from "@/lib/launch";
@@ -46,7 +46,7 @@ export function StickyCTA() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
+        <m.div
           className="fixed inset-x-3 bottom-3 z-40 lg:hidden"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
           initial={{ y: 96, opacity: 0 }}
@@ -67,7 +67,7 @@ export function StickyCTA() {
               {launch.ctaShort} <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

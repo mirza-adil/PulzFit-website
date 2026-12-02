@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { GlassBackdrop } from "@/components/visuals/GlassBackdrop";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -97,7 +97,7 @@ export function Sports() {
             </Reveal>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {sportCategories.map((sport, i) => (
-                <motion.div
+                <m.div
                   key={sport.name}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ export function Sports() {
                     <sport.icon className="h-4 w-4" />
                   </span>
                   <span className="text-sm font-medium">{sport.name}</span>
-                </motion.div>
+                </m.div>
               ))}
             </div>
             <Reveal delay={0.2}>

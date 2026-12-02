@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { healthFeatures } from "@/data/features";
 import { MiniViz } from "@/components/visuals/MiniViz";
 import { SectionHeading } from "@/components/layout/SectionHeading";
@@ -26,7 +26,7 @@ export function Features() {
           amount={0.05}
         >
           {healthFeatures.map((feature) => (
-            <motion.article
+            <m.article
               key={feature.id}
               variants={staggerItem}
               whileHover={{ y: -6 }}
@@ -67,7 +67,7 @@ export function Features() {
               <div className="relative mt-5 opacity-70 transition-opacity duration-300 group-hover:opacity-100">
                 <MiniViz type={feature.viz} color={feature.accent} />
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </StaggerGroup>
       </div>

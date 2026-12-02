@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { VizType } from "@/data/features";
 
 interface MiniVizProps {
@@ -28,7 +28,7 @@ export function MiniViz({ type, color }: MiniVizProps) {
 function WaveViz({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 40" className="h-10 w-full">
-      <motion.path
+      <m.path
         d="M0 20 Q 15 4 30 20 T 60 20 T 90 20 T 120 20"
         fill="none"
         stroke={color}
@@ -46,7 +46,7 @@ function WaveViz({ color }: { color: string }) {
 function PulseViz({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 40" className="h-10 w-full">
-      <motion.path
+      <m.path
         d="M0 20 H30 L36 20 L40 8 L46 32 L52 20 L58 20 H120"
         fill="none"
         stroke={color}
@@ -67,7 +67,7 @@ function BarsViz({ color }: { color: string }) {
   return (
     <div className="flex h-10 items-end gap-1.5">
       {bars.map((h, i) => (
-        <motion.div
+        <m.div
           key={i}
           className="flex-1 rounded-full"
           style={{ background: color, boxShadow: `0 0 8px ${color}88` }}
@@ -91,7 +91,7 @@ function RingViz({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 40 40" className="h-10 w-10">
       <circle cx="20" cy="20" r={r} fill="none" stroke={`${color}22`} strokeWidth={4} />
-      <motion.circle
+      <m.circle
         cx="20"
         cy="20"
         r={r}
@@ -113,7 +113,7 @@ function RingViz({ color }: { color: string }) {
 function SparkViz({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 40" className="h-10 w-full">
-      <motion.path
+      <m.path
         d="M0 30 L20 26 L35 32 L50 14 L65 22 L80 10 L95 18 L120 6"
         fill="none"
         stroke={color}
@@ -133,7 +133,7 @@ function DotsViz({ color }: { color: string }) {
   return (
     <div className="flex h-10 items-center gap-2">
       {Array.from({ length: 6 }).map((_, i) => (
-        <motion.span
+        <m.span
           key={i}
           className="h-2.5 w-2.5 rounded-full"
           style={{ background: color, boxShadow: `0 0 8px ${color}` }}
