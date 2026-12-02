@@ -33,6 +33,9 @@ const productId = (siteUrl: string) => `${siteUrl}/#product`;
 
 const person = (name: string) => ({ "@type": "Person", name });
 
+/** Placeholder values (TODO_...) must never reach structured data as if they were facts. */
+const isPlaceholder = (value: string) => value.includes("TODO_");
+
 /** Sitewide Organization node. Included in every page's graph. */
 export function organizationNode(siteUrl: string): Node {
   return {
@@ -149,7 +152,7 @@ export function pageJsonLd(input: PageJsonLdInput) {
     } else {
       webPage.about = { "@id": productId(siteUrl) };
     }
-    if (input.article) {
+    if (input.article && !isPlaceholder(input.article.reviewedBy)) {
       // reviewedBy belongs to WebPage in schema.org, not Article
       webPage.reviewedBy = person(input.article.reviewedBy);
     }
@@ -175,7 +178,7 @@ export function pageJsonLd(input: PageJsonLdInput) {
         "@id": `${url}#article`,
         headline: input.article.headline,
         description: input.description,
-        author: person(input.article.author),
+        ...(isPlaceholder(input.article.author) ? {} : { author: person(input.article.author) }),
         publisher: { "@id": orgId(siteUrl) },
         datePublished: input.article.datePublished,
         dateModified: input.updated,
