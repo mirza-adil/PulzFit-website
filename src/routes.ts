@@ -58,7 +58,7 @@ export const routes: SiteRoute[] = [
     title: siteTitle,
     description: siteDescription,
     ogType: "website",
-    updated: "2026-11-15",
+    updated: "2026-12-02",
     jsonLd: siteJsonLd,
     Component: Home,
   },

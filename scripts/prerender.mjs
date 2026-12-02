@@ -16,6 +16,15 @@ const { render, routes, prerenderRoutes, productPrice, pricingPlans, launch } = 
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
+/** TODO_ placeholders found in generated files, reported at the end of the build. */
+const todos = new Map();
+const collectTodos = (file, text) => {
+  for (const [token] of text.matchAll(/TODO_[A-Z0-9_]+/g)) {
+    if (!todos.has(token)) todos.set(token, new Set());
+    todos.get(token).add(file);
+  }
+};
+
 const escapeAttr = (v) =>
   v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -48,6 +57,7 @@ for (const route of prerenderRoutes) {
     : path.join(distDir, route.path, "index.html");
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, html);
+  collectTodos(path.relative(distDir, outPath), html);
   console.log(`✓ prerendered ${route.path} (${(html.length / 1024).toFixed(1)} kB)`);
 }
 
@@ -96,6 +106,19 @@ ${routes
 `
 );
 
+collectTodos("llms.txt", await readFile(path.join(distDir, "llms.txt"), "utf8"));
+
 await rm(path.join(root, "dist-ssr"), { recursive: true, force: true });
+
+if (todos.size) {
+  console.warn(`\n⚠ ${todos.size} TODO_ placeholders in the generated site. Fill them before deploying:`);
+  for (const [token, files] of [...todos].sort()) {
+    console.warn(`  ${token}  (${[...files].join(", ")})`);
+  }
+  if (process.env.STRICT_TODOS === "1") {
+    console.error("STRICT_TODOS=1: failing the build.");
+    process.exit(1);
+  }
+}
 
 console.log(`✓ ${prerenderRoutes.length} pages (incl. 404), sitemap, robots.txt and llms.txt for ${siteUrl}`);
