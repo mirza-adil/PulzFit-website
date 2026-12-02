@@ -10,10 +10,15 @@ import { pricingPlans } from "@/data/pricing";
 
 const plus = pricingPlans.find((p) => p.id === "plus")!;
 
-export const ecgUpdated = "2026-12-02";
+export const ecgUpdated = "2026-12-03";
 
 /** First publication date. Fill in from the deploy history; don't guess. */
 export const ecgPublished = "TODO_DATE_PUBLISHED";
+
+/** Primary sources. Placeholder until the medical reviewer supplies them; never invent citations. */
+export const ecgSources = [
+  "TODO_SOURCES: add 2–3 primary sources (a peer-reviewed single-lead ECG validation study; ESC or AHA patient guidance)",
+];
 
 /** Page H1, reused as the Article headline. */
 export const ecgHeadline = "ECG on PulzFit: single-lead heart rhythm checks on your wrist";

@@ -31,3 +31,6 @@ export const guideAuthor = "TODO_AUTHOR";
 
 /** Named clinician who reviews the health guides. Never fill with an invented person. */
 export const clinicalReviewer = "TODO_CLINICAL_REVIEWER";
+
+/** The reviewer's credentials as they want them shown, e.g. "MD, cardiologist". */
+export const clinicalReviewerCredentials = "TODO_REVIEWER_CREDENTIALS";

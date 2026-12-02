@@ -1,14 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { Block, CanCannot, EmergencyNote } from "@/components/guide/GuideParts";
-import { formatGuideDate } from "@/lib/date";
+import { Block, CanCannot, EmergencyNote, GuideByline, GuideSources } from "@/components/guide/GuideParts";
 import { Button } from "@/components/ui/button";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
-import { ecgFaq, ecgHeadline, ecgUpdated } from "@/data/ecgPage";
+import { ecgFaq, ecgHeadline, ecgPublished, ecgSources, ecgUpdated } from "@/data/ecgPage";
 import { launch } from "@/lib/launch";
-
-const updatedLabel = formatGuideDate(ecgUpdated);
 
 const inlineLink =
   "font-medium text-pulz-ink underline decoration-pulz-300 underline-offset-4 hover:decoration-pulz-ink";
@@ -36,11 +33,7 @@ export function FeatureEcg() {
           <Breadcrumbs
             items={[{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: "ECG" }]}
           />
-          <span className="eyebrow mt-8">
-            <span>
-              Feature guide · Updated <time dateTime={ecgUpdated}>{updatedLabel}</time>
-            </span>
-          </span>
+          <span className="eyebrow mt-8">Feature guide</span>
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {ecgHeadline}
           </h1>
@@ -51,6 +44,8 @@ export function FeatureEcg() {
             talking to a doctor. It's a wellness feature for rhythm awareness. It isn't a medical
             device and can't diagnose a heart condition.
           </p>
+
+          <GuideByline published={ecgPublished} updated={ecgUpdated} />
 
           <figure className="glass mt-10 rounded-3xl p-6">
             <figcaption className="flex items-center justify-between text-sm">
@@ -81,6 +76,10 @@ export function FeatureEcg() {
         </Block>
 
         <Block id="how-to" title="How to take an ECG reading with PulzFit">
+          <p>
+            A reading takes about 30 seconds: sit still, start an ECG in the PulzFit app and stay
+            relaxed until it finishes.
+          </p>
           <ol className="list-decimal space-y-2 pl-6">
             <li>Sit down and rest your arm on a table or your lap.</li>
             <li>Start an ECG reading in the PulzFit app and follow the on-screen steps.</li>
@@ -94,6 +93,10 @@ export function FeatureEcg() {
         </Block>
 
         <Block id="can-cannot" title="What PulzFit's ECG can and can't tell you">
+          <p>
+            PulzFit's ECG can show whether your heart rhythm looked regular during a 30-second
+            reading; it can't diagnose a heart condition or detect a heart attack.
+          </p>
           <CanCannot can={can} cannot={cannot} />
         </Block>
 
@@ -133,6 +136,8 @@ export function FeatureEcg() {
             ))}
           </div>
         </Block>
+
+        <GuideSources sources={ecgSources} />
 
         <EmergencyNote />
 

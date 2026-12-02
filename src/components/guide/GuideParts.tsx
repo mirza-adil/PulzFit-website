@@ -1,5 +1,7 @@
 import { type ReactNode } from "react";
 import { AlertTriangle, Check, X } from "lucide-react";
+import { clinicalReviewer, clinicalReviewerCredentials, guideAuthor } from "@/data/company";
+import { formatGuideDate } from "@/lib/date";
 
 /** A question-style H2 section in a feature guide. */
 export function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -60,5 +62,43 @@ export function EmergencyNote() {
         or rule out a medical emergency.
       </p>
     </aside>
+  );
+}
+
+/** A date for the byline; placeholders (TODO_...) are shown as-is so they're easy to spot. */
+function BylineDate({ date }: { date: string }) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? <time dateTime={date}>{formatGuideDate(date)}</time> : <>{date}</>;
+}
+
+/** Author, medical reviewer and dates for a health guide. */
+export function GuideByline({ published, updated }: { published: string; updated: string }) {
+  const rows = [
+    { label: "Author", value: guideAuthor },
+    { label: "Medically reviewed by", value: `${clinicalReviewer}, ${clinicalReviewerCredentials}` },
+    { label: "Published", value: <BylineDate date={published} /> },
+    { label: "Updated", value: <BylineDate date={updated} /> },
+  ];
+  return (
+    <dl className="mt-8 grid gap-x-8 gap-y-3 rounded-2xl border border-pulz-200 bg-white/70 p-5 text-sm sm:grid-cols-2">
+      {rows.map((r) => (
+        <div key={r.label}>
+          <dt className="text-xs uppercase tracking-wider text-muted-foreground">{r.label}</dt>
+          <dd className="mt-0.5 font-medium text-pulz-900">{r.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Numbered source list at the end of a health guide. */
+export function GuideSources({ sources }: { sources: string[] }) {
+  return (
+    <Block id="sources" title="Sources">
+      <ol className="list-decimal space-y-2 pl-6 text-base">
+        {sources.map((s, i) => (
+          <li key={i}>{s}</li>
+        ))}
+      </ol>
+    </Block>
   );
 }
