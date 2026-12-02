@@ -23,6 +23,7 @@ export const pricingPlans: PricingPlan[] = [
     period: "free with bracelet",
     features: [
       "All core health sensors",
+      "Take and save ECG readings",
       "Heart rate & SpO₂",
       "Daily sleep score",
       "Step & activity tracking",

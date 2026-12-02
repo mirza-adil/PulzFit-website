@@ -6,11 +6,12 @@
  * section, pricing). Everything else is general, conservative information about
  * single-lead ECG. Review medical wording with a qualified person before launch.
  */
-import { pricingPlans } from "@/data/pricing";
-
-const plus = pricingPlans.find((p) => p.id === "plus")!;
 
 export const ecgUpdated = "2026-12-03";
+
+/** Which plan includes ECG. Confirmed by the founder 2026-12-03. */
+export const ECG_PLAN_ANSWER =
+  "Yes, Essential users can take and save ECG readings. PulzFit Plus adds deep ECG and HRV analysis, the AI Health Coach and unlimited history.";
 
 /** First publication date. Fill in from the deploy history; don't guess. */
 export const ecgPublished = "TODO_DATE_PUBLISHED";
@@ -46,7 +47,8 @@ export const ecgFaq: FaqEntry[] = [
   },
   {
     question: "Which plan do I need for ECG?",
-    answer: `The bracelet's sensors work on the free Essential plan. PulzFit Plus (€${plus.price}/month) adds deep ECG and HRV analysis, the AI Health Coach and unlimited history.`,
+    // Single source: the homepage pricing section and llms.txt read this answer
+    answer: ECG_PLAN_ANSWER,
   },
   {
     question: "Does PulzFit's ECG work with iPhone and Android?",

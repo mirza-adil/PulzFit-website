@@ -26,6 +26,7 @@ const {
   CHECKOUT_URL,
   PUBLIC_EMAIL,
   CONTACT_ENDPOINT,
+  ECG_PLAN_ANSWER,
 } =
   await import(pathToFileURL(ssrEntry).href);
 
@@ -179,6 +180,7 @@ PulzFit is a screenless AI health bracelet. It is a wellness device, not a medic
 - Works with iOS 15+ and Android 9+ over Bluetooth 5.2
 - Bracelet price: €${productPrice}
 ${pricingPlans.map((p) => `- ${p.name} plan: ${p.price ? `€${p.price} ${p.period}` : p.period}. ${p.tagline}`).join("\n")}
+- ECG and plans: ${ECG_PLAN_ANSWER}
 - Status: ${AVAILABILITY_LABEL}
 
 ## Pages
