@@ -5,6 +5,7 @@
  */
 import { bands } from "@/data/bands";
 import { pricingPlans, productPrice } from "@/data/pricing";
+import { launch } from "@/lib/launch";
 
 const plus = pricingPlans.find((p) => p.id === "plus")!;
 const family = pricingPlans.find((p) => p.id === "family")!;
@@ -35,7 +36,7 @@ export const specs: Spec[] = [
     label: "Price",
     value: `€${productPrice} bracelet · Essential plan free · Plus €${plus.price}/month · Family €${family.price}/month`,
   },
-  { label: "Availability", value: "Coming soon (pre-order)" },
+  { label: "Availability", value: launch.badge },
 ];
 
 /** Self-contained answer block: every fact here also appears elsewhere on the page. */

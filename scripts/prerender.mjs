@@ -12,7 +12,7 @@ const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
 
 const siteUrl = (process.env.SITE_URL || "https://www.pulzfit.com").replace(/\/+$/, "");
 
-const { render, routes, prerenderRoutes, productPrice, pricingPlans } = await import(pathToFileURL(ssrEntry).href);
+const { render, routes, prerenderRoutes, productPrice, pricingPlans, launch } = await import(pathToFileURL(ssrEntry).href);
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
@@ -86,7 +86,7 @@ PulzFit is a screenless AI health bracelet. It is a wellness device, not a medic
 - Works with iOS 15+ and Android 9+ over Bluetooth 5.2
 - Bracelet price: €${productPrice}
 ${pricingPlans.map((p) => `- ${p.name} plan: ${p.price ? `€${p.price} ${p.period}` : p.period}. ${p.tagline}`).join("\n")}
-- Status: coming soon (pre-order)
+- Status: ${launch.badge}
 
 ## Pages
 ${routes

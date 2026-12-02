@@ -5,6 +5,7 @@ import { Logo } from "./Logo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePath, useSectionHref } from "@/lib/route";
+import { launch } from "@/lib/launch";
 
 const navLinks = [
   { label: "Features", id: "features" },
@@ -112,7 +113,7 @@ export function Navbar() {
             <a href="#contact">Contact</a>
           </Button>
           <Button variant="gradient" size="sm" asChild>
-            <a href="#contact" className="font-bold">Join the waitlist</a>
+            <a href="#contact" className="font-bold">{launch.ctaShort}</a>
           </Button>
         </div>
 
@@ -169,7 +170,7 @@ export function Navbar() {
                   <a href="#contact">Contact</a>
                 </Button>
                 <Button variant="gradient" asChild onClick={() => setOpen(false)}>
-                  <a href="#contact" className="font-bold">Join the waitlist</a>
+                  <a href="#contact" className="font-bold">{launch.ctaShort}</a>
                 </Button>
               </div>
             </motion.nav>

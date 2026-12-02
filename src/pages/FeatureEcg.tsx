@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
 import { ecgFaq, ecgUpdated } from "@/data/ecgPage";
+import { launch } from "@/lib/launch";
 
 const updatedLabel = new Date(`${ecgUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
   day: "numeric",
@@ -184,7 +185,7 @@ export function FeatureEcg() {
             </Button>
             <Button variant="gradient" asChild>
               <a href="#contact" className="font-bold">
-                Get launch updates <ArrowRight className="h-4 w-4" />
+                {launch.cta} <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
           </div>

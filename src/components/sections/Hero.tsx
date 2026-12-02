@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { BiometricBackground } from "@/components/visuals/BiometricBackground";
 import { ProductShowcase } from "@/components/visuals/ProductShowcase";
+import { launch } from "@/lib/launch";
 
 const stats = [
   { value: "12-15 days", label: "battery" },
@@ -46,7 +47,7 @@ export function Hero() {
               <Magnetic className="w-full sm:w-auto">
                 <Button variant="gradient" size="lg" className="w-full sm:w-auto" asChild>
                   <a href="#contact" className="font-bold">
-                    Join the waitlist <ArrowRight className="h-4 w-4" />
+                    {launch.cta} <ArrowRight className="h-4 w-4" />
                   </a>
                 </Button>
               </Magnetic>

@@ -1,3 +1,5 @@
+import { launch } from "@/lib/launch";
+
 export interface PricingPlan {
   id: string;
   name: string;
@@ -44,7 +46,7 @@ export const pricingPlans: PricingPlan[] = [
       "Advanced recovery & readiness",
       "Trends, reports & exports",
     ],
-    cta: "Reserve PulzFit Plus",
+    cta: launch.planCta("PulzFit Plus"),
   },
   {
     id: "family",
@@ -60,6 +62,6 @@ export const pricingPlans: PricingPlan[] = [
       "Shared wellness dashboard",
       "Priority human support",
     ],
-    cta: "Reserve the Family plan",
+    cta: launch.planCta("Family"),
   },
 ];

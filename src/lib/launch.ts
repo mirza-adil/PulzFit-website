@@ -1,0 +1,61 @@
+/**
+ * Single source of truth for availability messaging. Every CTA label, the status
+ * badge, the specs table, llms.txt and the Product schema `availability` are
+ * derived from these two constants, so they can't drift apart.
+ */
+
+export type LaunchStatus = "waitlist" | "preorder" | "available";
+
+export const LAUNCH_STATUS: LaunchStatus = "preorder";
+
+/** Human-readable ship date, e.g. "March 2027". */
+export const SHIP_DATE = "TODO_SHIP_DATE";
+
+interface LaunchCopy {
+  /** Main CTA (hero, guide pages). */
+  cta: string;
+  /** Compact CTA for tight spaces (navbar, sticky bar). */
+  ctaShort: string;
+  /** Status badge text, e.g. next to the price. */
+  badge: string;
+  /** Submit button of the sign-up form. */
+  formSubmit: string;
+  /** Plan card CTA for a paid plan. */
+  planCta: (planName: string) => string;
+  /** Closing sentence of the meta description. */
+  metaCta: string;
+  schemaAvailability: string;
+}
+
+const copy: Record<LaunchStatus, LaunchCopy> = {
+  waitlist: {
+    cta: "Join the waitlist",
+    ctaShort: "Join the waitlist",
+    badge: "Coming soon",
+    formSubmit: "Join the waitlist",
+    planCta: (name) => `Join the waitlist for ${name}`,
+    metaCta: "Join the PulzFit waitlist.",
+    schemaAvailability: "https://schema.org/PreSale",
+  },
+  preorder: {
+    cta: `Pre-order — ships ${SHIP_DATE}`,
+    ctaShort: "Pre-order",
+    badge: `Pre-order · ships ${SHIP_DATE}`,
+    formSubmit: "Join the pre-order list",
+    planCta: (name) => `Pre-order with ${name}`,
+    metaCta: "Pre-order PulzFit.",
+    schemaAvailability: "https://schema.org/PreOrder",
+  },
+  available: {
+    cta: "Buy PulzFit",
+    ctaShort: "Buy now",
+    badge: "In stock",
+    formSubmit: "Get in touch",
+    planCta: (name) => `Choose ${name}`,
+    metaCta: "Order PulzFit today.",
+    schemaAvailability: "https://schema.org/InStock",
+  },
+};
+
+export const launch = copy[LAUNCH_STATUS];
+export const schemaAvailability = launch.schemaAvailability;

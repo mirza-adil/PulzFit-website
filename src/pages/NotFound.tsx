@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContactCTA } from "@/components/sections/ContactCTA";
+import { launch } from "@/lib/launch";
 
 const links = [
   { label: "Home", href: "/", description: "Meet the PulzFit screenless health bracelet." },
@@ -20,8 +21,8 @@ export function NotFound() {
             We couldn't find that page
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            The link may be old, or the page may have moved. Try one of these instead, or join the
-            waitlist to hear when PulzFit launches.
+            The link may be old, or the page may have moved. Try one of these instead, or sign up
+            below to hear when PulzFit ships.
           </p>
   
           <ul className="mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
@@ -43,7 +44,7 @@ export function NotFound() {
   
           <Button variant="gradient" size="lg" className="mt-10" asChild>
             <a href="#contact" className="font-bold">
-              Join the waitlist <ArrowRight className="h-4 w-4" />
+              {launch.cta} <ArrowRight className="h-4 w-4" />
             </a>
           </Button>
         </div>

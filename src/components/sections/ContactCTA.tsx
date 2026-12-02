@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CONTACT_EMAIL, CONTACT_ENDPOINT, PRIVACY_PATH } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
+import { launch } from "@/lib/launch";
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your name"),
@@ -32,9 +33,9 @@ type SubmitResult = { via: "api" | "email" };
  */
 async function submitContact(values: FormValues): Promise<SubmitResult> {
   if (!CONTACT_ENDPOINT) {
-    const subject = encodeURIComponent(`PulzFit waitlist: ${values.name}`);
+    const subject = encodeURIComponent(`PulzFit sign-up: ${values.name}`);
     const body = encodeURIComponent(
-      `${values.message || "Please add me to the PulzFit waitlist."}\n\n— ${values.name} (${values.email})`
+      `${values.message || "Please keep me updated about PulzFit."}\n\n— ${values.name} (${values.email})`
     );
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     return { via: "email" };
@@ -265,7 +266,7 @@ export function ContactCTA() {
                           </>
                         ) : (
                           <>
-                            Join the waitlist <ArrowRight className="h-4 w-4" />
+                            {launch.formSubmit} <ArrowRight className="h-4 w-4" />
                           </>
                         )}
                       </Button>

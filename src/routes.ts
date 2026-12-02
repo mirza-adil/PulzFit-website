@@ -75,7 +75,7 @@ export const routes: SiteRoute[] = [
 export const notFoundRoute: SiteRoute = {
   path: "/404/",
   title: "Page not found | PulzFit",
-  description: "This page doesn't exist. Find PulzFit's features, the ECG guide or join the waitlist.",
+  description: "This page doesn't exist. Find PulzFit's features or the ECG guide instead.",
   ogType: "website",
   updated: "2026-11-17",
   noindex: true,

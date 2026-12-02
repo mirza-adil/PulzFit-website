@@ -69,7 +69,7 @@ export function trackEvent(name: string, params?: Params) {
 
 /**
  * One delegated listener for the site's calls to action, so components don't
- * need tracking code: any link to #contact (Join the waitlist,
+ * need tracking code: any link to #contact (launch CTAs,
  * Contact) and any pricing plan link.
  */
 function trackCtaClicks() {
