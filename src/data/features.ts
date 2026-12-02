@@ -34,6 +34,11 @@ export interface HealthFeature {
   slug: string;
   /** Homepage section to link to while the guide isn't built. */
   section: string;
+  /**
+   * 40–60 word answer-first summary for the /features/ hub ("X measures… It helps you…
+   * It doesn't…"). Uses only facts stated elsewhere on the site.
+   */
+  summary?: string;
   /** Show the "not a medical device" note on this feature's card. */
   medicalNote?: boolean;
   /** Hidden from the site for now; set to false (or remove) to show again */
@@ -43,6 +48,8 @@ export interface HealthFeature {
 export const allHealthFeatures: HealthFeature[] = [
   {
     id: "ecg",
+    summary:
+      "PulzFit's ECG records a single-lead (Lead I) electrocardiogram whenever you take a reading, in about 30 seconds. It helps you spot a rhythm that looks irregular and save recordings to show a clinician. It doesn't monitor continuously, detect a heart attack or diagnose a heart condition.",
     medicalNote: true,
     slug: "ecg",
     section: "heart",
@@ -56,6 +63,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "hr",
+    summary:
+      "Heart rate monitoring measures your heart rate around the clock, day and night. It helps you see how your heart responds to sleep, training and stress over weeks, and gives context to your ECG readings. It doesn't diagnose heart conditions; PulzFit is a wellness device, not a medical device.",
     slug: "heart-rate",
     section: "heart",
     title: "Heart Rate Monitoring",
@@ -68,6 +77,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "hrv",
+    summary:
+      "HRV monitoring measures heart-rate variability, a marker of how recovered and balanced your nervous system is. It helps you judge your readiness to train and how sleep and stress affect you. PulzFit Plus adds deep HRV analysis. It doesn't diagnose any condition; it's a wellness measure.",
     slug: "hrv",
     section: "heart",
     title: "HRV Monitoring",
@@ -80,6 +91,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "bp",
+    summary:
+      "Blood pressure monitoring gives cuffless, on-demand estimates using optical pulse-wave analysis. It helps you spot trends in your readings over time. It doesn't replace a blood-pressure cuff: the estimates are for general wellness insight only, so use a cuff or see a clinician for medical decisions.",
     medicalNote: true,
     slug: "blood-pressure",
     section: "heart",
@@ -93,6 +106,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "spo2",
+    summary:
+      "Blood oxygen tracking measures your blood-oxygen saturation (SpO₂) overnight. It helps you understand your breathing and recovery quality while you sleep. It doesn't replace a clinical pulse oximeter: readings are most reliable when you're still and the band fits snugly, so use a medical device for medical decisions.",
     slug: "spo2",
     section: "features",
     title: "Blood Oxygen (SpO₂)",
@@ -105,6 +120,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "temp",
+    summary:
+      "Body temperature tracking senses your skin temperature continuously. It helps you notice subtle shifts that are easy to miss, and it feeds PulzFit's sleep stages and cycle insights. It doesn't diagnose illness or replace a medical thermometer reading; PulzFit is a wellness device, not a medical device.",
     slug: "body-temperature",
     section: "features",
     title: "Body Temperature",
@@ -117,6 +134,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "sleep",
+    summary:
+      "Sleep monitoring sorts each night into light, deep and REM sleep using your heart rate, HRV, movement and temperature. It helps you understand your nights through a nightly Sleep Score and recovery guidance. It doesn't diagnose sleep disorders; talk to a doctor if poor sleep persists.",
     slug: "sleep-tracking",
     section: "sleep",
     title: "Sleep Monitoring",
@@ -129,6 +148,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "stress",
+    summary:
+      "Stress monitoring calculates a real-time stress index from your HRV and skin response. It helps explain why some days feel harder than others, and the AI Health Coach on PulzFit Plus turns it into daily recovery advice. It doesn't diagnose anxiety or any other condition.",
     slug: "stress",
     section: "features",
     title: "Stress Monitoring",
@@ -141,6 +162,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "womens",
+    summary:
+      "Women's health and cycle tracking uses your skin temperature to give menstrual and fertility insights with predictive cycle tracking. It helps you understand and plan around your cycle. It isn't a medical device and isn't intended to diagnose, treat or prevent any condition.",
     slug: "womens-health",
     section: "features",
     title: "Women's Health & Cycle",
@@ -153,6 +176,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "meds",
+    summary:
+      "Medication reminders send smart, adaptive prompts so you don't miss a dose, synced across your devices. They help you keep to the routine your doctor or pharmacist set. They don't change or manage your medication, and they don't check whether a dose was actually taken.",
     slug: "medication-reminders",
     section: "features",
     title: "Medication Reminders",
@@ -165,6 +190,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "family",
+    summary:
+      "Remote family care lets you share live health status with people you care about and get notified when something matters. The Family plan links up to six people. It helps you stay close from a distance. It doesn't replace emergency services: in an emergency, call 112.",
     slug: "family-health-monitoring",
     section: "family",
     title: "Remote Family Care",
@@ -177,6 +204,8 @@ export const allHealthFeatures: HealthFeature[] = [
   },
   {
     id: "alerts",
+    summary:
+      "Smart health alerts watch your baselines around the clock and tell you when a reading looks unusual or changes meaningfully. They help you notice when it might be worth checking in with a doctor. They can't detect or rule out a medical emergency, and they aren't a diagnosis.",
     medicalNote: true,
     slug: "smart-alerts",
     section: "features",

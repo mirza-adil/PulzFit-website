@@ -86,7 +86,7 @@ export function FeaturesHub() {
                               {f.title}
                             </a>
                           </h3>
-                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.description}</p>
+                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.summary ?? f.description}</p>
                           {f.medicalNote && <p className="mt-2 text-xs font-medium text-pulz-ink">{MEDICAL_NOTE}</p>}
                           <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-pulz-ink">
                             {guide ? "Read the guide" : "Learn more"} <ArrowRight className="h-4 w-4" aria-hidden />
