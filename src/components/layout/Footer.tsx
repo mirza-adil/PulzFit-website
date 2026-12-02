@@ -25,6 +25,10 @@ const columns = [
       { label: "Contact Us", section: "contact" },
     ],
   },
+  {
+    title: "Company",
+    links: [{ label: "About PulzFit", href: "/about/" }],
+  },
 ];
 
 /** Social links are hidden until real profile URLs exist: add them below and set this to true. */
@@ -42,7 +46,7 @@ export function Footer() {
   return (
     <footer className="relative border-t border-pulz-200 bg-background">
       <div className="container py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(2,1fr)]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

@@ -4,6 +4,7 @@ import { FeaturesHub } from "@/pages/FeaturesHub";
 import { FeatureEcg } from "@/pages/FeatureEcg";
 import { NotFound } from "@/pages/NotFound";
 import { FeatureGuide } from "@/pages/FeatureGuide";
+import { About } from "@/pages/About";
 import { guides } from "@/data/guides";
 import { pageJsonLd, siteDescription, siteJsonLd, siteTitle } from "@/seo";
 import { ecgHeadline, ecgPublished, ecgUpdated } from "@/data/ecgPage";
@@ -43,6 +44,14 @@ const ecg = {
   updated: ecgUpdated,
 };
 
+const about = {
+  path: "/about/",
+  title: "About PulzFit: The Team Behind the Health Bracelet",
+  description:
+    "The story behind PulzFit, the team building the screenless AI health bracelet, our company details in Finland and how to get in touch.",
+  updated: "2026-12-02",
+};
+
 export const routes: SiteRoute[] = [
   {
     path: "/",
@@ -76,6 +85,16 @@ export const routes: SiteRoute[] = [
       },
     }),
     Component: FeatureEcg,
+  },
+  {
+    ...about,
+    ogType: "website",
+    jsonLd: pageJsonLd({
+      ...about,
+      pageType: "AboutPage",
+      breadcrumbs: [{ name: "Home", path: "/" }, { name: "About" }],
+    }),
+    Component: About,
   },
   ...guides.map((g): SiteRoute => {
     const meta = {
