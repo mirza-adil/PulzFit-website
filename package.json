@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "npm run build:bundle && NODE_ENV=production node scripts/prerender.mjs",
+    "build:dev": "npm run build:bundle && node scripts/prerender.mjs",
+    "build:bundle": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr",
     "preview": "vite preview",
     "lint": "eslint ."
   },

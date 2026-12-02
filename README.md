@@ -19,7 +19,8 @@ Light, luxury-wearable aesthetic with smooth scroll animations, glassmorphism, p
 ```bash
 npm install      # install dependencies
 npm run dev      # start the dev server (http://localhost:5173)
-npm run build    # type-check + build + prerender to /dist (static files)
+npm run build      # production: type-check + build + prerender to /dist; fails on any TODO_ placeholder
+npm run build:dev  # same, but only warns about TODO_ placeholders (for previews)
 npm run preview  # preview the production build
 npm run lint     # ESLint
 ```

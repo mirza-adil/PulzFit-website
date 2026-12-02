@@ -26,10 +26,20 @@ if (needsCheckout && !CHECKOUT_URL) {
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
-/** TODO_ placeholders found in generated files, reported at the end of the build. */
+/**
+ * TODO_ placeholders found in generated files, reported at the end of the build.
+ * Production builds (NODE_ENV=production, i.e. `npm run build`) fail on any;
+ * `npm run build:dev` only warns. STRICT_TODOS=1/0 overrides either way.
+ * noindex pages (unpublished guides, 404) and HTML comments are not checked.
+ */
+const strictTodos =
+  process.env.STRICT_TODOS !== undefined
+    ? process.env.STRICT_TODOS === "1"
+    : process.env.NODE_ENV === "production";
 const todos = new Map();
 const collectTodos = (file, text) => {
-  for (const [token] of text.matchAll(/TODO_[A-Z0-9_]+/g)) {
+  const visible = text.replace(/<!--[\s\S]*?-->/g, "");
+  for (const [token] of visible.matchAll(/TODO_[A-Z0-9_]+/g)) {
     if (!todos.has(token)) todos.set(token, new Set());
     todos.get(token).add(file);
   }
@@ -67,7 +77,7 @@ for (const route of prerenderRoutes) {
     : path.join(distDir, route.path, "index.html");
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, html);
-  collectTodos(path.relative(distDir, outPath), html);
+  if (!route.noindex) collectTodos(path.relative(distDir, outPath), html);
   console.log(`✓ prerendered ${route.path} (${(html.length / 1024).toFixed(1)} kB)`);
 }
 
@@ -121,12 +131,13 @@ collectTodos("llms.txt", await readFile(path.join(distDir, "llms.txt"), "utf8"))
 await rm(path.join(root, "dist-ssr"), { recursive: true, force: true });
 
 if (todos.size) {
-  console.warn(`\n⚠ ${todos.size} TODO_ placeholders in the generated site. Fill them before deploying:`);
+  const log = strictTodos ? console.error : console.warn;
+  log(`\n${strictTodos ? "✗" : "⚠"} ${todos.size} TODO_ placeholders on indexable pages / llms.txt. Fill them before deploying:`);
   for (const [token, files] of [...todos].sort()) {
-    console.warn(`  ${token}  (${[...files].join(", ")})`);
+    log(`  ${token}  (${[...files].join(", ")})`);
   }
-  if (process.env.STRICT_TODOS === "1") {
-    console.error("STRICT_TODOS=1: failing the build.");
+  if (strictTodos) {
+    log("Production build: failing. Use `npm run build:dev` (or STRICT_TODOS=0) to build anyway.");
     process.exit(1);
   }
 }
