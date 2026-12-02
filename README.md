@@ -30,7 +30,7 @@ Copy `.env.example` to `.env.local` (or set these in your host's build settings)
 
 | Variable | Purpose | If unset |
 | --- | --- | --- |
-| `VITE_CONTACT_ENDPOINT` | JSON POST endpoint for the contact form (e.g. Formspree) | Form opens the visitor's email app addressed to mirza@hobotech.fi |
+| `VITE_CONTACT_ENDPOINT` | JSON POST endpoint for the contact form (e.g. Formspree) | Form opens the visitor's email app addressed to `CONTACT_EMAIL` (src/lib/config.ts) |
 | `VITE_CHECKOUT_URL` | Store / checkout link for "Buy Now" (`?plan=` is appended for plans) | "Buy Now" scrolls to Pricing |
 | `SITE_URL` | Public origin for canonical URL, Open Graph, sitemap, llms.txt | `https://www.pulzfit.com` |
 

@@ -69,13 +69,15 @@ export function FeatureEcg() {
             device and can't diagnose a heart condition.
           </p>
 
-          <div className="glass mt-10 rounded-3xl p-6" aria-hidden>
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium">ECG · Lead I</span>
-              <span className="text-xs text-muted-foreground">Illustration</span>
+          <figure className="glass mt-10 rounded-3xl p-6">
+            <figcaption className="flex items-center justify-between text-sm">
+              <span className="font-medium">ECG · Lead I</span>{" "}
+              <span className="text-xs text-muted-foreground">illustration</span>
+            </figcaption>
+            <div role="img" aria-label="Illustration of a single-lead (Lead I) ECG trace">
+              <ECGTrace className="mt-4" height={120} />
             </div>
-            <ECGTrace className="mt-4" height={120} />
-          </div>
+          </figure>
         </div>
       </section>
 

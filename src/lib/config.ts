@@ -3,7 +3,7 @@
  */
 const env = import.meta.env;
 
-export const CONTACT_EMAIL = "mirza@hobotech.fi";
+export const CONTACT_EMAIL = "TODO_BRAND_EMAIL@pulzfit.com";
 
 /** POST endpoint for the contact form. When unset, the form falls back to mailto. */
 export const CONTACT_ENDPOINT = env.VITE_CONTACT_ENDPOINT?.trim() || "";
