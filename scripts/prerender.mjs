@@ -130,7 +130,13 @@ for (const route of prerenderRoutes) {
 
 await writeFile(
   path.join(distDir, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`
+  // AI search crawlers get explicit groups: a crawler that matches its own group ignores "*",
+  // so each needs its own Allow. (Training crawlers like GPTBot fall under "*".)
+  [
+    "User-agent: *\nAllow: /",
+    ...["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"].map((bot) => `User-agent: ${bot}\nAllow: /`),
+    `Sitemap: ${siteUrl}/sitemap.xml`,
+  ].join("\n\n") + "\n"
 );
 
 await writeFile(
@@ -146,6 +152,10 @@ ${routes
 );
 
 const home = routes.find((r) => r.path === "/");
+
+const indexable = routes.filter((r) => !r.noindex);
+/** Feature guides live at /features/<slug>/ (the hub itself is /features/). */
+const isGuide = (r) => /^\/features\/[^/]+\/$/.test(r.path);
 
 // Plain-text summary for AI assistants (https://llmstxt.org). Optional; ignored by Google.
 await writeFile(
@@ -166,8 +176,14 @@ ${pricingPlans.map((p) => `- ${p.name} plan: ${p.price ? `€${p.price} ${p.peri
 - Status: ${AVAILABILITY_LABEL}
 
 ## Pages
-${routes
-  .filter((r) => !r.noindex)
+${indexable
+  .filter((r) => !isGuide(r))
+  .map((r) => `- [${r.title}](${siteUrl}${r.path}): ${r.description}`)
+  .join("\n")}
+
+## Feature guides
+${indexable
+  .filter(isGuide)
   .map((r) => `- [${r.title}](${siteUrl}${r.path}): ${r.description}`)
   .join("\n")}
 `
