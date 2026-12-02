@@ -5,6 +5,7 @@
 import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -12,17 +13,54 @@ const ssrEntry = path.join(root, "dist-ssr", "entry-server.js");
 
 const siteUrl = (process.env.SITE_URL || "https://www.pulzfit.com").replace(/\/+$/, "");
 
-const { render, routes, prerenderRoutes, productPrice, pricingPlans, launch, LAUNCH_STATUS, needsCheckout, CHECKOUT_URL } =
+const {
+  render,
+  routes,
+  prerenderRoutes,
+  productPrice,
+  pricingPlans,
+  launch,
+  LAUNCH_STATUS,
+  needsCheckout,
+  CHECKOUT_URL,
+} =
   await import(pathToFileURL(ssrEntry).href);
+
+const fail = (msg) => {
+  console.error(`✗ ${msg}`);
+  process.exit(1);
+};
 
 // Never advertise pre-orders or sales without somewhere to actually buy
 if (needsCheckout && !CHECKOUT_URL) {
-  console.error(
-    `✗ LAUNCH_STATUS is "${LAUNCH_STATUS}" but VITE_CHECKOUT_URL is not set. ` +
+  fail(
+    `LAUNCH_STATUS is "${LAUNCH_STATUS}" but VITE_CHECKOUT_URL is not set. ` +
       `Set the checkout URL or use LAUNCH_STATUS = "waitlist" (src/lib/launch.ts).`
   );
-  process.exit(1);
 }
+// planHref() calls new URL(CHECKOUT_URL) in the browser; catch a bad value here instead
+if (CHECKOUT_URL) {
+  let ok = false;
+  try {
+    ok = new URL(CHECKOUT_URL).protocol === "https:";
+  } catch {}
+  if (!ok) fail(`VITE_CHECKOUT_URL must be an absolute https:// URL, got "${CHECKOUT_URL}".`);
+}
+
+// Route metadata checks: catch SEO regressions at build time, not in Search Console
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const routeErrors = [];
+const seenPaths = new Set();
+for (const r of prerenderRoutes) {
+  if (seenPaths.has(r.path)) routeErrors.push(`${r.path}: duplicate path`);
+  seenPaths.add(r.path);
+  if (!/^\/(.+\/)?$/.test(r.path)) routeErrors.push(`${r.path}: path needs leading and trailing slash`);
+  if (!ISO_DATE.test(r.updated)) routeErrors.push(`${r.path}: updated "${r.updated}" is not YYYY-MM-DD`);
+  if (r.noindex) continue;
+  if (r.title.length > 60) routeErrors.push(`${r.path}: title is ${r.title.length} chars (max 60)`);
+  if (r.description.length > 160) routeErrors.push(`${r.path}: description is ${r.description.length} chars (max 160)`);
+}
+if (routeErrors.length) fail(`Route metadata problems:\n  ${routeErrors.join("\n  ")}`);
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
@@ -62,15 +100,22 @@ for (const route of prerenderRoutes) {
     ? template.replace(/\s*<link rel="canonical"[^>]*>/, "")
     : template;
 
-  const html = page
-    .replace("<!--app-html-->", render(route.path))
-    .replaceAll("__SITE_TITLE__", escapeAttr(route.title))
-    .replaceAll("__SITE_DESCRIPTION__", escapeAttr(route.description))
-    .replaceAll("__OG_TYPE__", route.ogType)
-    .replaceAll("__PAGE_URL__", pageUrl)
-    .replace("<!--seo-jsonld-->", jsonLd)
-    .replace("<!--robots-->", route.noindex ? '<meta name="robots" content="noindex, follow" />' : "")
-    .replaceAll("__SITE_URL__", siteUrl);
+  // Function replacers: a plain string replacement would treat "$&", "$'" or "$$" in
+  // page content (prices, copy) as substitution patterns and corrupt the HTML.
+  const tokens = {
+    "<!--app-html-->": render(route.path),
+    "<!--seo-jsonld-->": jsonLd,
+    "<!--robots-->": route.noindex ? '<meta name="robots" content="noindex, follow" />' : "",
+    __SITE_TITLE__: escapeAttr(route.title),
+    __SITE_DESCRIPTION__: escapeAttr(route.description),
+    __OG_TYPE__: route.ogType,
+    __PAGE_URL__: pageUrl,
+    __SITE_URL__: siteUrl,
+  };
+  const html = page.replace(
+    /<!--app-html-->|<!--seo-jsonld-->|<!--robots-->|__(?:SITE_TITLE|SITE_DESCRIPTION|OG_TYPE|PAGE_URL|SITE_URL)__/g,
+    (token) => tokens[token]
+  );
 
   const outPath = route.outFile
     ? path.join(distDir, route.outFile)
@@ -129,6 +174,29 @@ ${routes
 collectTodos("llms.txt", await readFile(path.join(distDir, "llms.txt"), "utf8"));
 
 await rm(path.join(root, "dist-ssr"), { recursive: true, force: true });
+
+// Stale-date check: a page's source files changed (in git) after its `updated` date.
+// Warning only; skipped when git or the history isn't available (e.g. shallow CI clones).
+const gitDate = (files) => {
+  try {
+    const opts = { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] };
+    // Uncommitted edits count as today
+    if (execFileSync("git", ["status", "--porcelain", "--", ...files], opts).trim()) {
+      return new Date().toISOString().slice(0, 10);
+    }
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], opts).trim() || null;
+  } catch {
+    return null;
+  }
+};
+const stale = routes
+  .filter((r) => !r.noindex && r.sources?.length)
+  .map((r) => ({ r, changed: gitDate(r.sources) }))
+  .filter(({ r, changed }) => changed && changed > r.updated);
+if (stale.length) {
+  console.warn("\n⚠ Pages edited after their `updated` date (sitemap lastmod). Bump it in src/routes.ts if the change was meaningful:");
+  for (const { r, changed } of stale) console.warn(`  ${r.path}  updated ${r.updated}, files changed ${changed}`);
+}
 
 if (todos.size) {
   const log = strictTodos ? console.error : console.warn;

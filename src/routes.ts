@@ -23,6 +23,11 @@ export interface SiteRoute {
   noindex?: boolean;
   /** Prerender to this file (relative to dist) instead of dist<path>index.html. */
   outFile?: string;
+  /**
+   * Files whose edits change this page's content (repo-relative). The build warns when
+   * git shows one of them changed after `updated`, so sitemap dates don't go stale.
+   */
+  sources?: string[];
   /** Omit for pages that need no structured data. */
   jsonLd?: (siteUrl: string) => object;
   Component: ComponentType;
@@ -36,13 +41,46 @@ const featuresHub = {
   updated: "2026-12-02",
 };
 
-const ecg = {
-  path: "/features/ecg/",
-  title: "PulzFit ECG: Single-Lead Heart Rhythm Checks",
-  description:
-    "How PulzFit's single-lead ECG works, how to take a 30-second reading, what it can and can't detect, and what to do if a reading is flagged as irregular.",
-  updated: ecgUpdated,
-};
+interface GuideMeta {
+  slug: string;
+  title: string;
+  description: string;
+  updated: string;
+  /** Last breadcrumb item. */
+  crumb: string;
+  headline: string;
+  datePublished: string;
+  published: boolean;
+  sources: string[];
+  Component: ComponentType;
+}
+
+/** A feature guide at /features/<slug>/: Article + breadcrumb schema, noindex until published. */
+function guideRoute(g: GuideMeta): SiteRoute {
+  const meta = {
+    path: `/features/${g.slug}/`,
+    title: g.title,
+    description: g.description,
+    updated: g.updated,
+  };
+  return {
+    ...meta,
+    noindex: !g.published,
+    ogType: "article",
+    sources: g.sources,
+    jsonLd: pageJsonLd({
+      ...meta,
+      breadcrumbs: [{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: g.crumb }],
+      article: {
+        headline: g.headline,
+        author: guideAuthor,
+        reviewedBy: clinicalReviewer,
+        datePublished: g.datePublished,
+      },
+    }),
+    Component: g.Component,
+  };
+}
 
 const about = {
   path: "/about/",
@@ -59,37 +97,36 @@ export const routes: SiteRoute[] = [
     description: siteDescription,
     ogType: "website",
     updated: "2026-12-02",
+    sources: ["src/pages/Home.tsx", "src/data/specs.ts", "src/data/pricing.ts", "src/data/faq.ts"],
     jsonLd: siteJsonLd,
     Component: Home,
   },
   {
     ...featuresHub,
     ogType: "website",
+    sources: ["src/pages/FeaturesHub.tsx", "src/data/features.ts"],
     jsonLd: pageJsonLd({
       ...featuresHub,
       breadcrumbs: [{ name: "Home", path: "/" }, { name: "Features" }],
     }),
     Component: FeaturesHub,
   },
-  {
-    ...ecg,
-    noindex: !ecgGuide.published,
-    ogType: "article",
-    jsonLd: pageJsonLd({
-      ...ecg,
-      breadcrumbs: [{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: "ECG" }],
-      article: {
-        headline: ecgHeadline,
-        author: guideAuthor,
-        reviewedBy: clinicalReviewer,
-        datePublished: ecgPublished,
-      },
-    }),
+  guideRoute({
+    ...ecgGuide,
+    title: "PulzFit ECG: Single-Lead Heart Rhythm Checks",
+    description:
+      "How PulzFit's single-lead ECG works, how to take a 30-second reading, what it can and can't detect, and what to do if a reading is flagged as irregular.",
+    updated: ecgUpdated,
+    crumb: "ECG",
+    headline: ecgHeadline,
+    datePublished: ecgPublished,
+    sources: ["src/pages/FeatureEcg.tsx", "src/data/ecgPage.ts"],
     Component: FeatureEcg,
-  },
+  }),
   {
     ...about,
     ogType: "website",
+    sources: ["src/pages/About.tsx", "src/data/company.ts"],
     jsonLd: pageJsonLd({
       ...about,
       pageType: "AboutPage",
@@ -97,30 +134,12 @@ export const routes: SiteRoute[] = [
     }),
     Component: About,
   },
-  ...guides.map((g): SiteRoute => {
-    const meta = {
-      path: `/features/${g.slug}/`,
-      title: g.title,
-      description: g.description,
-      updated: g.updated,
-    };
-    return {
-      ...meta,
-      noindex: !g.published,
-      ogType: "article",
-      jsonLd: pageJsonLd({
-        ...meta,
-        breadcrumbs: [{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: g.crumb }],
-        article: {
-          headline: g.h1,
-          author: guideAuthor,
-          reviewedBy: clinicalReviewer,
-          datePublished: g.datePublished,
-        },
-      }),
+  ...guides.map((g) => guideRoute({
+      ...g,
+      headline: g.h1,
+      sources: ["src/data/guides.ts", "src/pages/FeatureGuide.tsx"],
       Component: FeatureGuide,
-    };
-  }),
+    })),
 ];
 
 /** Branded 404. nginx serves dist/404.html with status 404 for unknown paths (error_page 404). */
