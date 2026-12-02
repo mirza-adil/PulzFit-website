@@ -29,6 +29,8 @@ export interface GuideEntry {
 export interface Guide extends GuideEntry {
   /** Last breadcrumb item. */
   crumb: string;
+  /** What the guide is about, for the MedicalWebPage JSON-LD. */
+  medicalTopic: { "@type": string; name: string };
   /** <title> */
   title: string;
   /** Meta description */
@@ -58,6 +60,7 @@ export const ecgGuide: GuideEntry = { slug: "ecg", featureId: "ecg", published: 
 export const guides: Guide[] = [
   {
     slug: "hrv",
+    medicalTopic: { "@type": "MedicalTest", name: "Heart rate variability" },
     published: false,
     featureId: "hrv",
     crumb: "HRV",
@@ -83,6 +86,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "sleep-tracking",
+    medicalTopic: { "@type": "Thing", name: "Sleep" },
     published: false,
     featureId: "sleep",
     crumb: "Sleep tracking",
@@ -108,6 +112,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "spo2",
+    medicalTopic: { "@type": "MedicalTest", name: "Pulse oximetry" },
     published: false,
     featureId: "spo2",
     crumb: "SpO₂",
@@ -133,6 +138,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "family-health-monitoring",
+    medicalTopic: { "@type": "Thing", name: "Remote health monitoring" },
     published: false,
     featureId: "family",
     crumb: "Family health monitoring",

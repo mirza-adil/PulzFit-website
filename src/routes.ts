@@ -53,6 +53,8 @@ interface GuideMeta {
   published: boolean;
   sources: string[];
   Component: ComponentType;
+  /** What the guide is about, for the MedicalWebPage node. */
+  medicalTopic: { "@type": string; name: string };
 }
 
 /** A feature guide at /features/<slug>/: Article + breadcrumb schema, noindex until published. */
@@ -70,6 +72,8 @@ function guideRoute(g: GuideMeta): SiteRoute {
     sources: g.sources,
     jsonLd: pageJsonLd({
       ...meta,
+      pageType: "MedicalWebPage",
+      medicalTopic: g.medicalTopic,
       breadcrumbs: [{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: g.crumb }],
       article: {
         headline: g.headline,
@@ -118,6 +122,7 @@ export const routes: SiteRoute[] = [
       "How PulzFit's single-lead ECG works, how to take a 30-second reading, what it can and can't detect, and what to do if a reading is flagged as irregular.",
     updated: ecgUpdated,
     crumb: "ECG",
+    medicalTopic: { "@type": "MedicalTest", name: "Electrocardiography" },
     headline: ecgHeadline,
     datePublished: ecgPublished,
     sources: ["src/pages/FeatureEcg.tsx", "src/data/ecgPage.ts"],

@@ -27,7 +27,7 @@ export const heroImage = "/pulzfit-product-clean.webp";
 
 type Node = Record<string, unknown>;
 
-const orgId = (siteUrl: string) => `${siteUrl}/#organization`;
+const orgId = (siteUrl: string) => `${siteUrl}/#org`;
 const websiteId = (siteUrl: string) => `${siteUrl}/#website`;
 const productId = (siteUrl: string) => `${siteUrl}/#product`;
 
@@ -92,18 +92,26 @@ export function organizationNode(siteUrl: string): Node {
   };
 }
 
+/** Sitewide WebSite node, published by the Organization. Included in every page's graph. */
+export function websiteNode(siteUrl: string): Node {
+  return {
+    "@type": "WebSite",
+    "@id": websiteId(siteUrl),
+    name: company.brand,
+    url: `${siteUrl}/`,
+    publisher: { "@id": orgId(siteUrl) },
+    inLanguage: "en",
+  };
+}
+
+/** Product name in structured data. */
+export const productName = "PulzFit screenless health bracelet";
+
 /** Homepage: Organization, WebSite, WebPage and Product. */
 export function siteJsonLd(siteUrl: string) {
   return graphOf([
     organizationNode(siteUrl),
-    {
-      "@type": "WebSite",
-      "@id": websiteId(siteUrl),
-      name: company.brand,
-      url: `${siteUrl}/`,
-      publisher: { "@id": orgId(siteUrl) },
-      inLanguage: "en",
-    },
+    websiteNode(siteUrl),
     {
       "@type": "WebPage",
       "@id": `${siteUrl}/#webpage`,
@@ -118,10 +126,10 @@ export function siteJsonLd(siteUrl: string) {
     {
       "@type": "Product",
       "@id": productId(siteUrl),
-      name: company.brand,
+      name: productName,
       description: productSummary,
-      image: [`${siteUrl}/og-image.png`, `${siteUrl}${heroImage}`],
-      brand: { "@type": "Brand", name: company.brand },
+      image: [`${siteUrl}${heroImage}`, `${siteUrl}/og-image.png`],
+      brand: { "@id": orgId(siteUrl) },
       category: "Wearable health tracker",
       additionalProperty: specs
         .filter((s) => s.schema)
@@ -131,7 +139,7 @@ export function siteJsonLd(siteUrl: string) {
         ? {
             offers: {
               "@type": "Offer",
-              price: String(productPrice),
+              price: productPrice.toFixed(2),
               priceCurrency: "EUR",
               availability: schemaAvailability,
               url: `${siteUrl}/#pricing`,
@@ -152,8 +160,10 @@ interface PageJsonLdInput {
   description: string;
   updated: string;
   breadcrumbs: { name: string; path?: string }[];
-  /** schema.org WebPage subtype, e.g. AboutPage. */
-  pageType?: "WebPage" | "AboutPage";
+  /** schema.org WebPage subtype. Health guides use MedicalWebPage. */
+  pageType?: "WebPage" | "AboutPage" | "MedicalWebPage";
+  /** What a MedicalWebPage is about, e.g. { "@type": "MedicalTest", name: "Electrocardiography" }. */
+  medicalTopic?: Node;
   /** Emit an Article for guide pages. */
   article?: {
     headline: string;
@@ -163,7 +173,13 @@ interface PageJsonLdInput {
   };
 }
 
-/** Inner pages: Organization + WebPage + BreadcrumbList (+ Article for guides). */
+/**
+ * The Product node lives in the homepage graph only. Inner pages name it instead of a
+ * bare @id reference, which search engines can't resolve across pages.
+ */
+const productRef = (siteUrl: string) => ({ "@type": "Product", "@id": productId(siteUrl), name: productName });
+
+/** Inner pages: Organization + WebSite + WebPage + BreadcrumbList (+ Article for guides). */
 export function pageJsonLd(input: PageJsonLdInput) {
   return (siteUrl: string) => {
     const url = `${siteUrl}${input.path}`;
@@ -182,16 +198,22 @@ export function pageJsonLd(input: PageJsonLdInput) {
     if (input.pageType === "AboutPage") {
       webPage.about = { "@id": orgId(siteUrl) };
       webPage.mainEntity = { "@id": orgId(siteUrl) };
+    } else if (input.medicalTopic) {
+      webPage.about = input.medicalTopic;
+      webPage.mentions = productRef(siteUrl);
     } else {
-      webPage.about = { "@id": productId(siteUrl) };
+      webPage.about = productRef(siteUrl);
     }
     if (input.article) {
       // reviewedBy belongs to WebPage in schema.org, not Article
       webPage.reviewedBy = person(input.article.reviewedBy);
+      webPage.datePublished = input.article.datePublished;
+      webPage.author = person(input.article.author);
     }
 
     const graph: Node[] = [
       organizationNode(siteUrl),
+      websiteNode(siteUrl),
       webPage,
       {
         "@type": "BreadcrumbList",
@@ -218,7 +240,7 @@ export function pageJsonLd(input: PageJsonLdInput) {
         inLanguage: "en",
         image: `${siteUrl}/og-image.png`,
         mainEntityOfPage: { "@id": `${url}#webpage` },
-        about: { "@id": productId(siteUrl) },
+        about: productRef(siteUrl),
       });
     }
 
