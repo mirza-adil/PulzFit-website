@@ -29,6 +29,11 @@ interface LaunchCopy {
   metaCta: string;
   /** Product offer availability; null omits `offers` from the Product schema. */
   schemaAvailability: string | null;
+  /**
+   * Show shipping/returns/warranty badges. Off while nothing can be bought: they are
+   * purchase terms, and they must be confirmed before they are shown (see src/seo.ts).
+   */
+  showPurchaseTerms: boolean;
 }
 
 const copy: Record<LaunchStatus, LaunchCopy> = {
@@ -41,6 +46,7 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
     metaCta: "Join the PulzFit waitlist.",
     // Nothing can be bought yet, so the Product carries no offer
     schemaAvailability: null,
+    showPurchaseTerms: false,
   },
   preorder: {
     cta: `Pre-order — ships ${SHIP_DATE}`,
@@ -50,6 +56,7 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
     planCta: (name) => `Pre-order with ${name}`,
     metaCta: "Pre-order PulzFit.",
     schemaAvailability: "https://schema.org/PreOrder",
+    showPurchaseTerms: true,
   },
   available: {
     cta: "Buy PulzFit",
@@ -59,6 +66,7 @@ const copy: Record<LaunchStatus, LaunchCopy> = {
     planCta: (name) => `Choose ${name}`,
     metaCta: "Order PulzFit today.",
     schemaAvailability: "https://schema.org/InStock",
+    showPurchaseTerms: true,
   },
 };
 

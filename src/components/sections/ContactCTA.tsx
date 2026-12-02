@@ -1,8 +1,6 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { GlassBackdrop } from "@/components/visuals/GlassBackdrop";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { z } from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
@@ -14,15 +12,31 @@ import { CONTACT_EMAIL, CONTACT_ENDPOINT, PRIVACY_PATH } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 import { launch } from "@/lib/launch";
 
-const schema = z.object({
-  name: z.string().min(2, "Please enter your name"),
-  email: z.string().email("Enter a valid email address"),
-  // Optional: joining the waitlist shouldn't require writing a message
-  message: z.string().trim().max(1000, "Please keep your message under 1000 characters"),
-  consent: z.boolean().refine((v) => v, "Please confirm you agree to be contacted"),
-});
+interface FormValues {
+  name: string;
+  email: string;
+  /** Optional: joining the waitlist shouldn't require writing a message */
+  message: string;
+  consent: boolean;
+}
 
-type FormValues = z.infer<typeof schema>;
+// Validation as react-hook-form rules; no schema library needed for four fields
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const rules = {
+  name: {
+    validate: (v: string) => v.trim().length >= 2 || "Please enter your name",
+  },
+  email: {
+    required: "Enter a valid email address",
+    pattern: { value: EMAIL, message: "Enter a valid email address" },
+  },
+  message: {
+    validate: (v: string) => v.trim().length <= 1000 || "Please keep your message under 1000 characters",
+  },
+  consent: {
+    validate: (v: boolean) => v || "Please confirm you agree to be contacted",
+  },
+};
 
 type SubmitResult = { via: "api" | "email" };
 
@@ -58,20 +72,27 @@ export function ContactCTA() {
     reset,
     formState: { errors },
   } = useForm<FormValues>({
-    resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", message: "", consent: false },
   });
 
-  const mutation = useMutation({
-    mutationFn: submitContact,
-    onSuccess: (result) => {
-      // GA4 recommended event for a waitlist sign-up (no personal data sent)
-      trackEvent("generate_lead", { method: result.via });
-      reset();
-    },
-  });
+  // One request with no caching or retries: plain state covers it
+  const [status, setStatus] = useState<"idle" | "pending" | "error">("idle");
+  const [result, setResult] = useState<SubmitResult | null>(null);
 
-  const onSubmit = (values: FormValues) => mutation.mutate(values);
+  const onSubmit = async (values: FormValues) => {
+    if (status === "pending") return;
+    setStatus("pending");
+    try {
+      const res = await submitContact({ ...values, name: values.name.trim(), message: values.message.trim() });
+      // GA4 recommended event for a waitlist sign-up (no personal data sent)
+      trackEvent("generate_lead", { method: res.via });
+      reset();
+      setResult(res);
+      setStatus("idle");
+    } catch {
+      setStatus("error");
+    }
+  };
 
   return (
     <section id="contact" className="section">
@@ -99,8 +120,9 @@ export function ContactCTA() {
                   features.
                 </p>
               </Reveal>
-              <Reveal delay={0.15}>
-                <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+              {launch.showPurchaseTerms && (
+                <Reveal delay={0.15}>
+                  <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
                   {["Free shipping", "30-day returns", "2-year warranty"].map(
                     (item) => (
                       <span
@@ -112,14 +134,15 @@ export function ContactCTA() {
                       </span>
                     )
                   )}
-                </div>
-              </Reveal>
+                  </div>
+                </Reveal>
+              )}
             </div>
 
             <Reveal direction="left">
               <div className="glass-strong rounded-3xl p-6 md:p-8">
                 <AnimatePresence mode="wait">
-                  {mutation.isSuccess ? (
+                  {result ? (
                     <motion.div
                       key="success"
                       initial={{ opacity: 0, scale: 0.95 }}
@@ -135,19 +158,19 @@ export function ContactCTA() {
                         <CheckCircle2 className="h-8 w-8" />
                       </motion.div>
                       <h3 className="mt-5 font-display text-xl font-bold">
-                        {mutation.data?.via === "email"
+                        {result.via === "email"
                           ? "Almost there!"
                           : "Message sent!"}
                       </h3>
                       <p className="mt-2 text-sm text-muted-foreground">
-                        {mutation.data?.via === "email"
+                        {result.via === "email"
                           ? `Your email app should have opened with your message — just hit send. Or write to us at ${CONTACT_EMAIL}.`
                           : "Thanks for reaching out. We'll be in touch shortly."}
                       </p>
                       <Button
                         variant="outline"
                         className="mt-6"
-                        onClick={() => mutation.reset()}
+                        onClick={() => setResult(null)}
                       >
                         Send another message
                       </Button>
@@ -174,7 +197,7 @@ export function ContactCTA() {
                           placeholder="Alex Morgan"
                           aria-invalid={!!errors.name}
                           aria-describedby={errors.name ? "name-error" : undefined}
-                          {...register("name")}
+                          {...register("name", rules.name)}
                         />
                         {errors.name && (
                           <p id="name-error" role="alert" className="text-xs font-medium text-red-700">
@@ -194,7 +217,7 @@ export function ContactCTA() {
                           placeholder="you@example.com"
                           aria-invalid={!!errors.email}
                           aria-describedby={errors.email ? "email-error" : undefined}
-                          {...register("email")}
+                          {...register("email", rules.email)}
                         />
                         {errors.email && (
                           <p id="email-error" role="alert" className="text-xs font-medium text-red-700">
@@ -213,7 +236,7 @@ export function ContactCTA() {
                           placeholder="I'd love to learn more about PulzFit..."
                           aria-invalid={!!errors.message}
                           aria-describedby={errors.message ? "message-error" : undefined}
-                          {...register("message")}
+                          {...register("message", rules.message)}
                         />
                         {errors.message && (
                           <p id="message-error" role="alert" className="text-xs font-medium text-red-700">
@@ -231,7 +254,7 @@ export function ContactCTA() {
                             className="mt-0.5 h-4 w-4 shrink-0 rounded border-pulz-300 accent-pulz-700"
                             aria-invalid={!!errors.consent}
                             aria-describedby={errors.consent ? "consent-error" : undefined}
-                            {...register("consent")}
+                            {...register("consent", rules.consent)}
                           />
                           <Label htmlFor="consent" className="text-xs font-normal leading-relaxed text-muted-foreground">
                             I agree that PulzFit may store my name and email to send me launch
@@ -257,9 +280,9 @@ export function ContactCTA() {
                         type="submit"
                         variant="gradient"
                         className="w-full"
-                        disabled={mutation.isPending}
+                        disabled={status === "pending"}
                       >
-                        {mutation.isPending ? (
+                        {status === "pending" ? (
                           <>
                             <Loader2 className="h-4 w-4 animate-spin" />
                             Sending...
@@ -271,7 +294,7 @@ export function ContactCTA() {
                         )}
                       </Button>
 
-                      {mutation.isError && (
+                      {status === "error" && (
                         <p role="alert" className="text-center text-xs font-medium text-red-700">
                           Something went wrong. Please try again or email{" "}
                           <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>
