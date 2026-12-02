@@ -110,6 +110,22 @@ export function websiteNode(siteUrl: string): Node {
 /** Product name in structured data. */
 export const productName = "PulzFit screenless health bracelet";
 
+/**
+ * The one Product entity. Every page that mentions the product uses this exact node
+ * (same @id, name, brand, image, description), so search engines see a single product.
+ * The homepage adds the details (specs, offer) on top.
+ */
+export function productCore(siteUrl: string): Node {
+  return {
+    "@type": "Product",
+    "@id": productId(siteUrl),
+    name: productName,
+    description: productSummary,
+    image: [`${siteUrl}${heroImage}`, `${siteUrl}/og-image.png`],
+    brand: { "@id": orgId(siteUrl) },
+  };
+}
+
 /** Homepage: Organization, WebSite, WebPage and Product. */
 export function siteJsonLd(siteUrl: string) {
   return graphOf([
@@ -127,12 +143,7 @@ export function siteJsonLd(siteUrl: string) {
       primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/og-image.png`, width: 1200, height: 630 },
     },
     {
-      "@type": "Product",
-      "@id": productId(siteUrl),
-      name: productName,
-      description: productSummary,
-      image: [`${siteUrl}${heroImage}`, `${siteUrl}/og-image.png`],
-      brand: { "@id": orgId(siteUrl) },
+      ...productCore(siteUrl),
       category: "Wearable health tracker",
       additionalProperty: specs
         .filter((s) => s.schema)
@@ -176,11 +187,8 @@ interface PageJsonLdInput {
   };
 }
 
-/**
- * The Product node lives in the homepage graph only. Inner pages name it instead of a
- * bare @id reference, which search engines can't resolve across pages.
- */
-const productRef = (siteUrl: string) => ({ "@type": "Product", "@id": productId(siteUrl), name: productName });
+/** Inner pages embed the shared Product core rather than a bare cross-page @id reference. */
+const productRef = productCore;
 
 /** Inner pages: Organization + WebSite + WebPage + BreadcrumbList (+ Article for guides). */
 export function pageJsonLd(input: PageJsonLdInput) {
