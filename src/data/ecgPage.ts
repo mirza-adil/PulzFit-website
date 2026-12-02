@@ -10,7 +10,7 @@ import { pricingPlans } from "@/data/pricing";
 
 const plus = pricingPlans.find((p) => p.id === "plus")!;
 
-export const ecgUpdated = "2026-11-15";
+export const ecgUpdated = "2026-12-02";
 
 /** First publication date. Fill in from the deploy history; don't guess. */
 export const ecgPublished = "TODO_DATE_PUBLISHED";
