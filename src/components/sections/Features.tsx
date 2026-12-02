@@ -4,6 +4,7 @@ import { MiniViz } from "@/components/visuals/MiniViz";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { StaggerGroup, staggerItem } from "@/components/motion/Reveal";
 import { textColorFor } from "@/lib/theme";
+import { ExampleData } from "@/components/ui/example-data";
 
 export function Features() {
   return (
@@ -70,6 +71,7 @@ export function Features() {
             </m.article>
           ))}
         </StaggerGroup>
+        <ExampleData className="mt-4">Values on the cards are example data</ExampleData>
       </div>
     </section>
   );

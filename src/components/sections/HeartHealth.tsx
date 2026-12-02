@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
 import { LineChart } from "@/components/visuals/LineChart";
 import { Counter } from "@/components/motion/Counter";
+import { ExampleData } from "@/components/ui/example-data";
 
 const vitals = [
   {
@@ -154,6 +155,7 @@ export function HeartHealth() {
             </Reveal>
           ))}
         </div>
+        <ExampleData className="mt-4" />
       </div>
     </section>
   );

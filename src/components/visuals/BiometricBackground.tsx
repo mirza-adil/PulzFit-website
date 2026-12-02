@@ -85,6 +85,9 @@ export function BiometricBackground() {
           {metric.label}
         </m.div>
       ))}
+      <span className="absolute bottom-[6%] right-[3%] hidden text-xs font-medium tracking-wide text-muted-foreground lg:block">
+        Example data
+      </span>
     </div>
   );
 }

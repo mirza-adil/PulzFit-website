@@ -6,6 +6,7 @@ import { ActivityRings } from "@/components/visuals/ActivityRings";
 import { Counter } from "@/components/motion/Counter";
 import { activityStats, sportCategories } from "@/data/sports";
 import { pulzPalette } from "@/lib/theme";
+import { ExampleData } from "@/components/ui/example-data";
 
 export function Sports() {
   return (
@@ -86,6 +87,7 @@ export function Sports() {
                 </span>
               </div>
             </div>
+            <ExampleData className="mt-3" />
           </Reveal>
 
           {/* Sport categories */}

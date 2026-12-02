@@ -6,6 +6,7 @@ import { ScoreRing } from "@/components/visuals/ScoreRing";
 import { SleepStages } from "@/components/visuals/SleepStages";
 import { LineChart } from "@/components/visuals/LineChart";
 import { PhoneMockup } from "@/components/visuals/PhoneMockup";
+import { ExampleData } from "@/components/ui/example-data";
 
 const highlights = [
   { label: "Deep Sleep", value: "1h 48m", color: "#013220" },
@@ -107,9 +108,10 @@ export function Sleep() {
                 </div>
               </Reveal>
             </div>
+            <ExampleData />
           </div>
 
-          <Reveal direction="left" className="hidden justify-center lg:flex">
+          <Reveal direction="left" className="hidden flex-col items-center gap-4 lg:flex">
             <PhoneMockup className="animate-float" showNotch={false}>
               <img
                 src="/sleep-app-screen.webp"
@@ -122,6 +124,7 @@ export function Sleep() {
                 draggable={false}
               />
             </PhoneMockup>
+            <ExampleData />
           </Reveal>
         </div>
       </div>

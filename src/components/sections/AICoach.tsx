@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { ScoreRing } from "@/components/visuals/ScoreRing";
 import { pulzPalette } from "@/lib/theme";
+import { ExampleData } from "@/components/ui/example-data";
 
 const capabilities = [
   {
@@ -144,6 +145,7 @@ export function AICoach() {
                 ))}
               </div>
             </div>
+            <ExampleData className="mt-3" />
           </Reveal>
 
           {/* Capabilities grid */}

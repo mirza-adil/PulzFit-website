@@ -11,6 +11,7 @@ import {
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { pulzPalette } from "@/lib/theme";
 import { Reveal } from "@/components/motion/Reveal";
+import { ExampleData } from "@/components/ui/example-data";
 
 const features = [
   {
@@ -115,6 +116,7 @@ export function FamilyCare() {
                 );
               })}
             </div>
+            <ExampleData className="mx-auto mt-3 max-w-md" />
           </Reveal>
 
           {/* Features + live status */}
