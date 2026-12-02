@@ -4,7 +4,8 @@ import { FeaturesHub } from "@/pages/FeaturesHub";
 import { FeatureEcg } from "@/pages/FeatureEcg";
 import { NotFound } from "@/pages/NotFound";
 import { pageJsonLd, siteDescription, siteJsonLd, siteTitle } from "@/seo";
-import { ecgFaq, ecgUpdated } from "@/data/ecgPage";
+import { ecgHeadline, ecgPublished, ecgUpdated } from "@/data/ecgPage";
+import { clinicalReviewer, guideAuthor } from "@/data/company";
 import { normalizePath } from "@/lib/route";
 
 export interface SiteRoute {
@@ -65,7 +66,12 @@ export const routes: SiteRoute[] = [
     jsonLd: pageJsonLd({
       ...ecg,
       breadcrumbs: [{ name: "Home", path: "/" }, { name: "Features", path: "/features/" }, { name: "ECG" }],
-      faq: ecgFaq,
+      article: {
+        headline: ecgHeadline,
+        author: guideAuthor,
+        reviewedBy: clinicalReviewer,
+        datePublished: ecgPublished,
+      },
     }),
     Component: FeatureEcg,
   },

@@ -1,6 +1,6 @@
 /**
- * Content for /features/ecg/. FAQ entries are rendered on the page and emitted
- * as FAQPage schema, so keep them in this one place.
+ * Content for /features/ecg/. FAQ entries are rendered on the page (no FAQPage
+ * schema: it no longer earns a rich result for this kind of site).
  *
  * PulzFit-specific facts come from the rest of the site (features, FAQ, heart
  * section, pricing). Everything else is general, conservative information about
@@ -11,6 +11,12 @@ import { pricingPlans } from "@/data/pricing";
 const plus = pricingPlans.find((p) => p.id === "plus")!;
 
 export const ecgUpdated = "2026-11-15";
+
+/** First publication date. Fill in from the deploy history; don't guess. */
+export const ecgPublished = "TODO_DATE_PUBLISHED";
+
+/** Page H1, reused as the Article headline. */
+export const ecgHeadline = "ECG on PulzFit: single-lead heart rhythm checks on your wrist";
 
 export interface FaqEntry {
   question: string;

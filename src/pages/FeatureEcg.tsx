@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ECGTrace } from "@/components/visuals/ECGTrace";
-import { ecgFaq, ecgUpdated } from "@/data/ecgPage";
+import { ecgFaq, ecgHeadline, ecgUpdated } from "@/data/ecgPage";
 import { launch } from "@/lib/launch";
 
 const updatedLabel = new Date(`${ecgUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
@@ -59,7 +59,7 @@ export function FeatureEcg() {
             </span>
           </span>
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            ECG on PulzFit: single-lead heart rhythm checks on your wrist
+            {ecgHeadline}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             PulzFit can record a single-lead (Lead I) electrocardiogram, or ECG, whenever you choose
